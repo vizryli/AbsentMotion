@@ -55,6 +55,7 @@ object world is computed first and must not depend on the letters.
 
 ## Fast impacts
 
-dyn4j's continuous collision moves a fast body to the time of impact but keeps its velocity, which can let it slip through a thin
-collider on the next step. The correction removes the approaching velocity only when the body would travel more than half of the
-smaller body's size in one step; slower contacts go through the normal solver so off-centre hits still make the object tip and spin.
+dyn4j's continuous collision moves a fast body back to the time of impact but keeps its velocity, which can let it slip through a
+thin collider on the next step. A time of impact is only accepted when the body would otherwise sink at least 0.5 px into the
+other body during that step; the approaching velocity is then removed. Slower contacts are left to the normal solver, so objects
+tip over, roll down slopes and spin from off-centre hits instead of skating on a corner.

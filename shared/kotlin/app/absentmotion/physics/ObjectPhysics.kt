@@ -62,6 +62,7 @@ private const val KindEdge = 1
 private const val KindFloor = 2
 private const val KindCollider = 3
 private const val WallFriction = 1.0e6
+private const val SinkTolerance = 0.005
 
 private class ObjectTag(val kind: Int, val owner: Long, val edges: Boolean, val floorY: Double, val objects: Boolean) : Filter {
     override fun isAllowed(filter: Filter): Boolean {
@@ -123,6 +124,7 @@ internal class ObjectPhysicsSimulation(
         world.settings.isAtRestDetectionEnabled = false
         world.addTimeOfImpactListener(object : TimeOfImpactListenerAdapter<Body>() {
             override fun collision(body1: Body, body2: Body, toi: TimeOfImpact): Boolean {
+                if (!sinksIn(body1, body2, toi.time)) return false
                 impacts.add(body1 to body2)
                 return true
             }
@@ -299,8 +301,19 @@ internal class ObjectPhysicsSimulation(
         }
     }
 
-    private fun impactNormal(a: Body, b: Body): Vector2? {
-        val back = Transform(a.transform)
+    private fun sinksIn(a: Body, b: Body, time: Double): Boolean {
+        val at = Transform()
+        a.previousTransform.lerp(a.transform, time, at)
+        val bt = if (b.isDynamic) Transform().also { b.previousTransform.lerp(b.transform, time, it) } else b.transform
+        val n = impactNormal(a, b, at, bt) ?: return false
+        val va = a.linearVelocity
+        val vb = b.linearVelocity
+        val approach = (va.x - vb.x) * n.x + (va.y - vb.y) * n.y
+        return approach * dt * (1.0 - time) >= SinkTolerance
+    }
+
+    private fun impactNormal(a: Body, b: Body, at: Transform = a.transform, bt: Transform = b.transform): Vector2? {
+        val back = Transform(at)
         val relative = a.linearVelocity.difference(b.linearVelocity)
         if (relative.isZero) return null
         relative.normalize()
@@ -310,14 +323,14 @@ internal class ObjectPhysicsSimulation(
         for (fa in a.fixtures) for (fb in b.fixtures) {
             if (!fa.filter.isAllowed(fb.filter)) continue
             val separation = Separation()
-            if (gjk.distance(fa.shape, back, fb.shape, b.transform, separation)) {
+            if (gjk.distance(fa.shape, back, fb.shape, bt, separation)) {
                 if (separation.distance < nearest) {
                     nearest = separation.distance
                     best = separation.normal.copy()
                 }
             } else {
                 val penetration = Penetration()
-                if (gjk.detect(fa.shape, back, fb.shape, b.transform, penetration) && -penetration.depth < nearest) {
+                if (gjk.detect(fa.shape, back, fb.shape, bt, penetration) && -penetration.depth < nearest) {
                     nearest = -penetration.depth
                     best = penetration.normal.copy()
                 }
@@ -332,7 +345,6 @@ internal class ObjectPhysicsSimulation(
         val vb = b.linearVelocity
         val approach = (va.x - vb.x) * n.x + (va.y - vb.y) * n.y
         if (approach <= 0.0) return
-        if (approach * dt < 0.5 * min(extentOf(a), extentOf(b))) return
         val ia = a.mass.inverseMass
         val ib = b.mass.inverseMass
         if (ia + ib <= 0.0) return
@@ -341,17 +353,6 @@ internal class ObjectPhysicsSimulation(
         val j = (1.0 + e) * approach / (ia + ib)
         a.setLinearVelocity(va.x - j * ia * n.x, va.y - j * ia * n.y)
         if (ib > 0.0) b.setLinearVelocity(vb.x + j * ib * n.x, vb.y + j * ib * n.y)
-    }
-
-    private val extents = HashMap<Body, Double>()
-
-    private fun extentOf(body: Body): Double = extents.getOrPut(body) {
-        var smallest = Double.MAX_VALUE
-        for (fixture in body.fixtures) {
-            val box = fixture.shape.createAABB()
-            smallest = min(smallest, min(box.width, box.height))
-        }
-        if (smallest == Double.MAX_VALUE) 0.0 else smallest
     }
 
     private fun capture(): FloatArray {
