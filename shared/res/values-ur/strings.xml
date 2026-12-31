@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">تصویر لوڈ نہیں ہو سکی</string>
     <string name="export_customize">ایکسپورٹ مینو بدلیں</string>
     <string name="export_transparent_background">شفاف پس منظر</string>
+    <string name="object_physics_bake">کی فریمز میں تبدیل کریں</string>
+    <string name="object_physics_baked">فزکس کی فریمز میں تبدیل ہو گئی</string>
+    <string name="object_physics_bake_none">تبدیل کرنے کو کچھ نہیں۔ اس لیئر پر فزکس کبھی شروع نہیں ہوتی۔</string>
     <string name="sprite_open_controller">کنٹرولر کھولیں</string>
     <string name="sprite_record">ریکارڈ</string>
     <string name="sprite_run">دوڑ</string>

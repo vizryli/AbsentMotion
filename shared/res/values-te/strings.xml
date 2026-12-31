@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">ఇమేజ్ లోడ్ కాలేదు</string>
     <string name="export_customize">ఎక్స్‌పోర్ట్ మెనూ మార్చు</string>
     <string name="export_transparent_background">పారదర్శక బ్యాక్‌గ్రౌండ్</string>
+    <string name="object_physics_bake">కీఫ్రేమ్‌లుగా మార్చండి</string>
+    <string name="object_physics_baked">ఫిజిక్స్ కీఫ్రేమ్‌లుగా మార్చబడింది</string>
+    <string name="object_physics_bake_none">మార్చడానికి ఏమీ లేదు. ఈ లేయర్‌లో ఫిజిక్స్ ఎప్పుడూ మొదలవదు.</string>
     <string name="sprite_open_controller">కంట్రోలర్ తెరువు</string>
     <string name="sprite_record">రికార్డ్</string>
     <string name="sprite_run">పరుగు</string>

@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Physics",
+    "Rigid Body",
+    "Gravity",
+    "Bounce",
+    "Pagbagsak"
+   ],
+   "name": "Object Physics",
+   "description": "Ginagawang isang solidong bagay ang buong layer na nahuhulog, tumatalbog at umiikot pagkatapos ng Start Time. Tumatama ito sa 2D Collider, sa gilid ng screen, sa sahig at sa ibang Object Physics layer. I-drag ang mga tuldok ng hitbox sa preview para baguhin ang hugis nito; hindi kailanman lumalabas ang hitbox sa export.",
+   "params": {
+    "airDrag": {
+     "label": "Hila ng Hangin"
+    },
+    "baked": {
+     "label": "Ginawang Keyframe"
+    },
+    "bounce": {
+     "label": "Bounce"
+    },
+    "collideObjects": {
+     "label": "Bumangga sa mga Bagay"
+    },
+    "density": {
+     "label": "Density"
+    },
+    "floor": {
+     "label": "Sahig"
+    },
+    "floorY": {
+     "label": "Taas ng sahig"
+    },
+    "friction": {
+     "label": "Friction"
+    },
+    "gravity": {
+     "label": "Gravity"
+    },
+    "gravityAngle": {
+     "label": "Direksyon"
+    },
+    "hitHeight": {
+     "label": "Taas"
+    },
+    "hitOffsetX": {
+     "label": "Offset X"
+    },
+    "hitOffsetY": {
+     "label": "Offset Y"
+    },
+    "hitRotation": {
+     "label": "Pag-ikot"
+    },
+    "hitWidth": {
+     "label": "Lapad"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Auto",
+      "Parisukat",
+      "Bilog",
+      "Tatsulok",
+      "Custom na Polygon"
+     ]
+    },
+    "lockRotation": {
+     "label": "I-lock ang Pag-ikot"
+    },
+    "screenEdges": {
+     "label": "Gilid ng Screen"
+    },
+    "spinDrag": {
+     "label": "Hila ng Ikot"
+    },
+    "startSpeedX": {
+     "label": "Panimulang Bilis X"
+    },
+    "startSpeedY": {
+     "label": "Panimulang Bilis Y"
+    },
+    "startSpin": {
+     "label": "Panimulang Ikot"
+    },
+    "startTime": {
+     "label": "Oras ng simula"
+    },
+    "static": {
+     "label": "Hindi Gumagalaw"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Bolang Goma",
+    "rock": "Bato",
+    "balloon": "Lobo"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Galaw ng Bagay"

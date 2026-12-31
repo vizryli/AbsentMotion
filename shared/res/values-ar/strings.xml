@@ -3963,6 +3963,9 @@
     <string name="sprite_import_failed">تعذر تحميل الصورة</string>
     <string name="export_customize">تخصيص قائمة التصدير</string>
     <string name="export_transparent_background">خلفية شفافة</string>
+    <string name="object_physics_bake">التحويل إلى إطارات رئيسية</string>
+    <string name="object_physics_baked">تم تحويل الفيزياء إلى إطارات رئيسية</string>
+    <string name="object_physics_bake_none">لا يوجد ما يمكن تحويله. لا تبدأ الفيزياء أبدًا على هذه الطبقة.</string>
     <string name="sprite_open_controller">فتح المتحكم</string>
     <string name="sprite_record">تسجيل</string>
     <string name="sprite_run">الجري</string>

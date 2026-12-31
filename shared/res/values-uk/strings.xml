@@ -3869,6 +3869,9 @@
     <string name="sprite_import_failed">Не вдалося завантажити зображення</string>
     <string name="export_customize">Налаштувати меню експорту</string>
     <string name="export_transparent_background">Прозорий фон</string>
+    <string name="object_physics_bake">Перетворити на ключові кадри</string>
+    <string name="object_physics_baked">Фізику перетворено на ключові кадри</string>
+    <string name="object_physics_bake_none">Немає що перетворювати. Фізика на цьому шарі ніколи не починається.</string>
     <string name="sprite_open_controller">Відкрити контролер</string>
     <string name="sprite_record">Запис</string>
     <string name="sprite_run">Біг</string>

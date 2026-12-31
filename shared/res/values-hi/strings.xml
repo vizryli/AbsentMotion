@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">इमेज लोड नहीं हो सकी</string>
     <string name="export_customize">एक्सपोर्ट मेन्यू कस्टमाइज़ करें</string>
     <string name="export_transparent_background">पारदर्शी बैकग्राउंड</string>
+    <string name="object_physics_bake">कीफ़्रेम में बदलें</string>
+    <string name="object_physics_baked">फ़िज़िक्स को कीफ़्रेम में बदला गया</string>
+    <string name="object_physics_bake_none">बदलने के लिए कुछ नहीं है। इस लेयर पर फ़िज़िक्स कभी शुरू नहीं होती।</string>
     <string name="sprite_open_controller">कंट्रोलर खोलें</string>
     <string name="sprite_record">रिकॉर्ड</string>
     <string name="sprite_run">दौड़ें</string>

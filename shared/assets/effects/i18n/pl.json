@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Fizyka",
+    "Bryła sztywna",
+    "Grawitacja",
+    "Odbicie",
+    "Spadanie"
+   ],
+   "name": "Fizyka obiektu",
+   "description": "Zmienia całą warstwę w jedno bryłowe ciało, które po czasie startu spada, odbija się i obraca. Zderza się z 2D Collider, krawędziami ekranu, podłogą i innymi warstwami z fizyką obiektu. Przeciągnij punkty hitboksa na podglądzie, aby zmienić jego kształt; hitbox nigdy nie pojawia się w eksporcie.",
+   "params": {
+    "airDrag": {
+     "label": "Opór powietrza"
+    },
+    "baked": {
+     "label": "Zamieniono na klatki kluczowe"
+    },
+    "bounce": {
+     "label": "Odbicie"
+    },
+    "collideObjects": {
+     "label": "Zderzaj z obiektami"
+    },
+    "density": {
+     "label": "Gęstość"
+    },
+    "floor": {
+     "label": "Podłoga"
+    },
+    "floorY": {
+     "label": "Wysokość podłogi"
+    },
+    "friction": {
+     "label": "Tarcie"
+    },
+    "gravity": {
+     "label": "Grawitacja"
+    },
+    "gravityAngle": {
+     "label": "Kierunek"
+    },
+    "hitHeight": {
+     "label": "Wysokość"
+    },
+    "hitOffsetX": {
+     "label": "Przesunięcie X"
+    },
+    "hitOffsetY": {
+     "label": "Przesunięcie Y"
+    },
+    "hitRotation": {
+     "label": "Obrót"
+    },
+    "hitWidth": {
+     "label": "Szerokość"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Auto",
+      "Kwadrat",
+      "Koło",
+      "Trójkąt",
+      "Własny wielokąt"
+     ]
+    },
+    "lockRotation": {
+     "label": "Zablokuj obrót"
+    },
+    "screenEdges": {
+     "label": "Krawędzie ekranu"
+    },
+    "spinDrag": {
+     "label": "Opór obrotu"
+    },
+    "startSpeedX": {
+     "label": "Prędkość początkowa X"
+    },
+    "startSpeedY": {
+     "label": "Prędkość początkowa Y"
+    },
+    "startSpin": {
+     "label": "Obrót początkowy"
+    },
+    "startTime": {
+     "label": "Czas rozpoczęcia"
+    },
+    "static": {
+     "label": "Statyczny"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Gumowa piłka",
+    "rock": "Kamień",
+    "balloon": "Balon"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Ruch obiektu"

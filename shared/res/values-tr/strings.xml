@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">Görsel yüklenemedi</string>
     <string name="export_customize">Dışa aktarma menüsünü özelleştir</string>
     <string name="export_transparent_background">Saydam arka plan</string>
+    <string name="object_physics_bake">Anahtar Karelere Dönüştür</string>
+    <string name="object_physics_baked">Fizik anahtar karelere dönüştürüldü</string>
+    <string name="object_physics_bake_none">Dönüştürülecek bir şey yok. Bu katmanda fizik hiç başlamıyor.</string>
     <string name="sprite_open_controller">Kontrolcüyü Aç</string>
     <string name="sprite_record">Kayıt</string>
     <string name="sprite_run">Koş</string>

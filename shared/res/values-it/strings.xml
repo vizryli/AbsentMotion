@@ -3822,6 +3822,9 @@
     <string name="sprite_import_failed">Impossibile caricare l’immagine</string>
     <string name="export_customize">Personalizza menu di export</string>
     <string name="export_transparent_background">Sfondo trasparente</string>
+    <string name="object_physics_bake">Converti in keyframe</string>
+    <string name="object_physics_baked">Fisica convertita in keyframe</string>
+    <string name="object_physics_bake_none">Niente da convertire. La fisica non parte mai su questo livello.</string>
     <string name="sprite_open_controller">Apri controller</string>
     <string name="sprite_record">Registra</string>
     <string name="sprite_run">Corri</string>

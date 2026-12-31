@@ -3822,6 +3822,9 @@
     <string name="sprite_import_failed">Impossible de charger l’image</string>
     <string name="export_customize">Personnaliser le menu d’export</string>
     <string name="export_transparent_background">Arrière-plan transparent</string>
+    <string name="object_physics_bake">Convertir en images clés</string>
+    <string name="object_physics_baked">Physique convertie en images clés</string>
+    <string name="object_physics_bake_none">Rien à convertir. La physique ne démarre jamais sur ce calque.</string>
     <string name="sprite_open_controller">Ouvrir le contrôleur</string>
     <string name="sprite_record">Enregistrer</string>
     <string name="sprite_run">Course</string>

@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">بارگیری تصویر ناموفق بود</string>
     <string name="export_customize">شخصی‌سازی منوی خروجی</string>
     <string name="export_transparent_background">پس‌زمینه شفاف</string>
+    <string name="object_physics_bake">تبدیل به کی‌فریم</string>
+    <string name="object_physics_baked">فیزیک به کی‌فریم تبدیل شد</string>
+    <string name="object_physics_bake_none">چیزی برای تبدیل نیست. فیزیک هرگز روی این لایه شروع نمی‌شود.</string>
     <string name="sprite_open_controller">باز کردن کنترلر</string>
     <string name="sprite_record">ضبط</string>
     <string name="sprite_run">دویدن</string>

@@ -3728,6 +3728,9 @@
     <string name="sprite_import_failed">Gambar tidak bisa dimuat</string>
     <string name="export_customize">Atur menu ekspor</string>
     <string name="export_transparent_background">Latar belakang transparan</string>
+    <string name="object_physics_bake">Ubah jadi Keyframe</string>
+    <string name="object_physics_baked">Fisika diubah menjadi keyframe</string>
+    <string name="object_physics_bake_none">Tidak ada yang bisa diubah. Fisika tidak pernah dimulai di lapisan ini.</string>
     <string name="sprite_open_controller">Buka Controller</string>
     <string name="sprite_record">Rekam</string>
     <string name="sprite_run">Lari</string>

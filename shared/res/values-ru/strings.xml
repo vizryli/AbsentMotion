@@ -3869,6 +3869,9 @@
     <string name="sprite_import_failed">Не удалось загрузить изображение</string>
     <string name="export_customize">Настроить меню экспорта</string>
     <string name="export_transparent_background">Прозрачный фон</string>
+    <string name="object_physics_bake">Запечь в ключевые кадры</string>
+    <string name="object_physics_baked">Физика запечена в ключевые кадры</string>
+    <string name="object_physics_bake_none">Нечего запекать. Физика на этом слое никогда не начинается.</string>
     <string name="sprite_open_controller">Открыть контроллер</string>
     <string name="sprite_record">Запись</string>
     <string name="sprite_run">Бег</string>

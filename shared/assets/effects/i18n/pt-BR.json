@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Física",
+    "Corpo rígido",
+    "Gravidade",
+    "Quicar",
+    "Queda"
+   ],
+   "name": "Física de objeto",
+   "description": "Transforma a camada inteira em um objeto sólido que cai, quica e gira depois do tempo de início. Ele colide com os 2D Collider, as bordas da tela, o chão e outras camadas com Física de objeto. Arraste os pontos da hitbox na prévia para mudar o formato; a hitbox nunca aparece na exportação.",
+   "params": {
+    "airDrag": {
+     "label": "Resistência do ar"
+    },
+    "baked": {
+     "label": "Convertido em keyframes"
+    },
+    "bounce": {
+     "label": "Quicar"
+    },
+    "collideObjects": {
+     "label": "Colidir com objetos"
+    },
+    "density": {
+     "label": "Densidade"
+    },
+    "floor": {
+     "label": "Chão"
+    },
+    "floorY": {
+     "label": "Altura do chão"
+    },
+    "friction": {
+     "label": "Atrito"
+    },
+    "gravity": {
+     "label": "Gravidade"
+    },
+    "gravityAngle": {
+     "label": "Direção"
+    },
+    "hitHeight": {
+     "label": "Altura"
+    },
+    "hitOffsetX": {
+     "label": "Deslocamento X"
+    },
+    "hitOffsetY": {
+     "label": "Deslocamento Y"
+    },
+    "hitRotation": {
+     "label": "Rotação"
+    },
+    "hitWidth": {
+     "label": "Largura"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Automático",
+      "Quadrado",
+      "Círculo",
+      "Triângulo",
+      "Polígono personalizado"
+     ]
+    },
+    "lockRotation": {
+     "label": "Travar rotação"
+    },
+    "screenEdges": {
+     "label": "Bordas da tela"
+    },
+    "spinDrag": {
+     "label": "Resistência ao giro"
+    },
+    "startSpeedX": {
+     "label": "Velocidade inicial X"
+    },
+    "startSpeedY": {
+     "label": "Velocidade inicial Y"
+    },
+    "startSpin": {
+     "label": "Giro inicial"
+    },
+    "startTime": {
+     "label": "Hora de início"
+    },
+    "static": {
+     "label": "Estático"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Bola de borracha",
+    "rock": "Pedra",
+    "balloon": "Balão"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Movimento de objeto"

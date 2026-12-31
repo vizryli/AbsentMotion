@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "फ़िज़िक्स",
+    "कठोर पिंड",
+    "ग्रैविटी",
+    "बाउंस",
+    "गिरना"
+   ],
+   "name": "ऑब्जेक्ट फ़िज़िक्स",
+   "description": "पूरी लेयर को एक ठोस वस्तु बना देता है जो स्टार्ट टाइम के बाद गिरती, उछलती और घूमती है। यह 2D Collider, स्क्रीन के किनारों, फ़र्श और दूसरी ऑब्जेक्ट फ़िज़िक्स लेयर से टकराती है। आकार बदलने के लिए प्रीव्यू पर hitbox के बिंदु खींचें; hitbox एक्सपोर्ट में कभी नहीं दिखता।",
+   "params": {
+    "airDrag": {
+     "label": "हवा का प्रतिरोध"
+    },
+    "baked": {
+     "label": "कीफ़्रेम में बदला गया"
+    },
+    "bounce": {
+     "label": "बाउंस"
+    },
+    "collideObjects": {
+     "label": "वस्तुओं से टकराएँ"
+    },
+    "density": {
+     "label": "घनत्व"
+    },
+    "floor": {
+     "label": "फर्श"
+    },
+    "floorY": {
+     "label": "फर्श की ऊँचाई"
+    },
+    "friction": {
+     "label": "घर्षण"
+    },
+    "gravity": {
+     "label": "ग्रैविटी"
+    },
+    "gravityAngle": {
+     "label": "दिशा"
+    },
+    "hitHeight": {
+     "label": "ऊँचाई"
+    },
+    "hitOffsetX": {
+     "label": "ऑफ़सेट X"
+    },
+    "hitOffsetY": {
+     "label": "ऑफ़सेट Y"
+    },
+    "hitRotation": {
+     "label": "घुमाव"
+    },
+    "hitWidth": {
+     "label": "चौड़ाई"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "ऑटो",
+      "वर्ग",
+      "वृत्त",
+      "त्रिभुज",
+      "कस्टम पॉलीगॉन"
+     ]
+    },
+    "lockRotation": {
+     "label": "घुमाव लॉक करें"
+    },
+    "screenEdges": {
+     "label": "स्क्रीन के किनारे"
+    },
+    "spinDrag": {
+     "label": "घुमाव का प्रतिरोध"
+    },
+    "startSpeedX": {
+     "label": "शुरुआती गति X"
+    },
+    "startSpeedY": {
+     "label": "शुरुआती गति Y"
+    },
+    "startSpin": {
+     "label": "शुरुआती घुमाव"
+    },
+    "startTime": {
+     "label": "शुरू होने का समय"
+    },
+    "static": {
+     "label": "स्थिर"
+    }
+   },
+   "presets": {
+    "rubber-ball": "रबर की गेंद",
+    "rock": "पत्थर",
+    "balloon": "गुब्बारा"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "ऑब्जेक्ट मोशन"

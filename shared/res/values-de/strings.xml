@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">Bild konnte nicht geladen werden</string>
     <string name="export_customize">Exportmenü anpassen</string>
     <string name="export_transparent_background">Transparenter Hintergrund</string>
+    <string name="object_physics_bake">In Keyframes umwandeln</string>
+    <string name="object_physics_baked">Physik in Keyframes umgewandelt</string>
+    <string name="object_physics_bake_none">Nichts umzuwandeln. Auf dieser Ebene startet die Physik nie.</string>
     <string name="sprite_open_controller">Controller öffnen</string>
     <string name="sprite_record">Aufnehmen</string>
     <string name="sprite_run">Rennen</string>

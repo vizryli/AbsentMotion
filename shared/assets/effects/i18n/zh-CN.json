@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "物理",
+    "刚体",
+    "重力",
+    "弹跳",
+    "下落"
+   ],
+   "name": "物体物理",
+   "description": "把整个图层变成一个实心物体，在开始时间后下落、弹跳和旋转。它会碰撞 2D Collider、屏幕边缘、地面和其他物体物理图层。在预览中拖动碰撞框的点来改变形状；碰撞框不会出现在导出中。",
+   "params": {
+    "airDrag": {
+     "label": "空气阻力"
+    },
+    "baked": {
+     "label": "已转换为关键帧"
+    },
+    "bounce": {
+     "label": "弹跳"
+    },
+    "collideObjects": {
+     "label": "与物体碰撞"
+    },
+    "density": {
+     "label": "密度"
+    },
+    "floor": {
+     "label": "地面"
+    },
+    "floorY": {
+     "label": "地面高度"
+    },
+    "friction": {
+     "label": "摩擦"
+    },
+    "gravity": {
+     "label": "重力"
+    },
+    "gravityAngle": {
+     "label": "方向"
+    },
+    "hitHeight": {
+     "label": "高度"
+    },
+    "hitOffsetX": {
+     "label": "偏移 X"
+    },
+    "hitOffsetY": {
+     "label": "偏移 Y"
+    },
+    "hitRotation": {
+     "label": "旋转"
+    },
+    "hitWidth": {
+     "label": "宽度"
+    },
+    "hitbox": {
+     "label": "碰撞框",
+     "options": [
+      "自动",
+      "方形",
+      "圆形",
+      "三角形",
+      "自定义多边形"
+     ]
+    },
+    "lockRotation": {
+     "label": "锁定旋转"
+    },
+    "screenEdges": {
+     "label": "屏幕边缘"
+    },
+    "spinDrag": {
+     "label": "旋转阻力"
+    },
+    "startSpeedX": {
+     "label": "初速度 X"
+    },
+    "startSpeedY": {
+     "label": "初速度 Y"
+    },
+    "startSpin": {
+     "label": "初始旋转"
+    },
+    "startTime": {
+     "label": "开始时间"
+    },
+    "static": {
+     "label": "静止"
+    }
+   },
+   "presets": {
+    "rubber-ball": "橡胶球",
+    "rock": "石头",
+    "balloon": "气球"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "对象运动"

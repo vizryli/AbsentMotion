@@ -3822,6 +3822,9 @@
     <string name="sprite_import_failed">No se ha podido cargar la imagen</string>
     <string name="export_customize">Personalizar menú de exportar</string>
     <string name="export_transparent_background">Fondo transparente</string>
+    <string name="object_physics_bake">Convertir en fotogramas clave</string>
+    <string name="object_physics_baked">Física convertida en fotogramas clave</string>
+    <string name="object_physics_bake_none">No hay nada que convertir. La física nunca empieza en esta capa.</string>
     <string name="sprite_open_controller">Abrir controlador</string>
     <string name="sprite_record">Grabar</string>
     <string name="sprite_run">Correr</string>

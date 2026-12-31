@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "물리",
+    "강체",
+    "중력",
+    "바운스",
+    "낙하"
+   ],
+   "name": "오브젝트 물리",
+   "description": "레이어 전체를 하나의 단단한 물체로 만들어 시작 시간 후에 떨어지고 튀고 회전하게 합니다. 2D Collider, 화면 가장자리, 바닥, 다른 오브젝트 물리 레이어와 부딪힙니다. 미리보기에서 히트박스 점을 드래그해 모양을 바꾸세요. 히트박스는 내보내기에 표시되지 않습니다.",
+   "params": {
+    "airDrag": {
+     "label": "공기 저항"
+    },
+    "baked": {
+     "label": "키프레임으로 변환됨"
+    },
+    "bounce": {
+     "label": "바운스"
+    },
+    "collideObjects": {
+     "label": "오브젝트와 충돌"
+    },
+    "density": {
+     "label": "밀도"
+    },
+    "floor": {
+     "label": "바닥"
+    },
+    "floorY": {
+     "label": "바닥 높이"
+    },
+    "friction": {
+     "label": "마찰"
+    },
+    "gravity": {
+     "label": "중력"
+    },
+    "gravityAngle": {
+     "label": "방향"
+    },
+    "hitHeight": {
+     "label": "높이"
+    },
+    "hitOffsetX": {
+     "label": "오프셋 X"
+    },
+    "hitOffsetY": {
+     "label": "오프셋 Y"
+    },
+    "hitRotation": {
+     "label": "회전"
+    },
+    "hitWidth": {
+     "label": "너비"
+    },
+    "hitbox": {
+     "label": "히트박스",
+     "options": [
+      "자동",
+      "사각형",
+      "원",
+      "삼각형",
+      "사용자 지정 다각형"
+     ]
+    },
+    "lockRotation": {
+     "label": "회전 잠금"
+    },
+    "screenEdges": {
+     "label": "화면 가장자리"
+    },
+    "spinDrag": {
+     "label": "회전 저항"
+    },
+    "startSpeedX": {
+     "label": "시작 속도 X"
+    },
+    "startSpeedY": {
+     "label": "시작 속도 Y"
+    },
+    "startSpin": {
+     "label": "시작 회전"
+    },
+    "startTime": {
+     "label": "시작 시간"
+    },
+    "static": {
+     "label": "고정"
+    }
+   },
+   "presets": {
+    "rubber-ball": "고무공",
+    "rock": "바위",
+    "balloon": "풍선"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "객체 모션"

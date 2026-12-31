@@ -3822,6 +3822,9 @@
     <string name="sprite_import_failed">Imaginea nu a putut fi încărcată</string>
     <string name="export_customize">Personalizează meniul de export</string>
     <string name="export_transparent_background">Fundal transparent</string>
+    <string name="object_physics_bake">Transformă în cadre cheie</string>
+    <string name="object_physics_baked">Fizica a fost transformată în cadre cheie</string>
+    <string name="object_physics_bake_none">Nu e nimic de transformat. Fizica nu pornește niciodată pe acest strat.</string>
     <string name="sprite_open_controller">Deschide controlerul</string>
     <string name="sprite_record">Înregistrare</string>
     <string name="sprite_run">Fugă</string>

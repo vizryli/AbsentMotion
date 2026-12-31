@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "فزکس",
+    "ٹھوس جسم",
+    "کشش ثقل",
+    "باؤنس",
+    "گرنا"
+   ],
+   "name": "آبجیکٹ فزکس",
+   "description": "پوری لیئر کو ایک ٹھوس چیز بنا دیتا ہے جو اسٹارٹ ٹائم کے بعد گرتی، اچھلتی اور گھومتی ہے۔ یہ 2D Collider، اسکرین کے کناروں، فرش اور دوسری آبجیکٹ فزکس لیئرز سے ٹکراتی ہے۔ شکل بدلنے کے لیے پیش منظر پر hitbox کے نقطے گھسیٹیں؛ hitbox ایکسپورٹ میں کبھی نظر نہیں آتا۔",
+   "params": {
+    "airDrag": {
+     "label": "ہوا کی رکاوٹ"
+    },
+    "baked": {
+     "label": "کی فریمز میں تبدیل"
+    },
+    "bounce": {
+     "label": "باؤنس"
+    },
+    "collideObjects": {
+     "label": "چیزوں سے ٹکرائیں"
+    },
+    "density": {
+     "label": "کثافت"
+    },
+    "floor": {
+     "label": "فرش"
+    },
+    "floorY": {
+     "label": "فرش کی اونچائی"
+    },
+    "friction": {
+     "label": "رگڑ"
+    },
+    "gravity": {
+     "label": "کشش ثقل"
+    },
+    "gravityAngle": {
+     "label": "سمت"
+    },
+    "hitHeight": {
+     "label": "اونچائی"
+    },
+    "hitOffsetX": {
+     "label": "آفسیٹ X"
+    },
+    "hitOffsetY": {
+     "label": "آفسیٹ Y"
+    },
+    "hitRotation": {
+     "label": "گردش"
+    },
+    "hitWidth": {
+     "label": "چوڑائی"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "خودکار",
+      "مربع",
+      "دائرہ",
+      "مثلث",
+      "حسب ضرورت کثیرالاضلاع"
+     ]
+    },
+    "lockRotation": {
+     "label": "گردش لاک کریں"
+    },
+    "screenEdges": {
+     "label": "اسکرین کے کنارے"
+    },
+    "spinDrag": {
+     "label": "گردش کی رکاوٹ"
+    },
+    "startSpeedX": {
+     "label": "ابتدائی رفتار X"
+    },
+    "startSpeedY": {
+     "label": "ابتدائی رفتار Y"
+    },
+    "startSpin": {
+     "label": "ابتدائی گردش"
+    },
+    "startTime": {
+     "label": "شروع کا وقت"
+    },
+    "static": {
+     "label": "ساکن"
+    }
+   },
+   "presets": {
+    "rubber-ball": "ربڑ کی گیند",
+    "rock": "پتھر",
+    "balloon": "غبارہ"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "آبجیکٹ موشن"

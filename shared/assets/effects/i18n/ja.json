@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "物理",
+    "剛体",
+    "重力",
+    "バウンス",
+    "落下"
+   ],
+   "name": "オブジェクト物理",
+   "description": "レイヤー全体を1つの固い物体にし、開始時間の後に落下、バウンド、回転させます。2D Collider、画面の端、床、ほかのオブジェクト物理レイヤーにぶつかります。プレビュー上のヒットボックスの点をドラッグして形を変えられます。ヒットボックスは書き出しには表示されません。",
+   "params": {
+    "airDrag": {
+     "label": "空気抵抗"
+    },
+    "baked": {
+     "label": "キーフレームに変換済み"
+    },
+    "bounce": {
+     "label": "バウンス"
+    },
+    "collideObjects": {
+     "label": "オブジェクトと衝突"
+    },
+    "density": {
+     "label": "密度"
+    },
+    "floor": {
+     "label": "床"
+    },
+    "floorY": {
+     "label": "床の高さ"
+    },
+    "friction": {
+     "label": "摩擦"
+    },
+    "gravity": {
+     "label": "重力"
+    },
+    "gravityAngle": {
+     "label": "方向"
+    },
+    "hitHeight": {
+     "label": "高さ"
+    },
+    "hitOffsetX": {
+     "label": "オフセット X"
+    },
+    "hitOffsetY": {
+     "label": "オフセット Y"
+    },
+    "hitRotation": {
+     "label": "回転"
+    },
+    "hitWidth": {
+     "label": "幅"
+    },
+    "hitbox": {
+     "label": "ヒットボックス",
+     "options": [
+      "自動",
+      "四角形",
+      "円",
+      "三角形",
+      "カスタム多角形"
+     ]
+    },
+    "lockRotation": {
+     "label": "回転をロック"
+    },
+    "screenEdges": {
+     "label": "画面の端"
+    },
+    "spinDrag": {
+     "label": "回転抵抗"
+    },
+    "startSpeedX": {
+     "label": "初速 X"
+    },
+    "startSpeedY": {
+     "label": "初速 Y"
+    },
+    "startSpin": {
+     "label": "初期回転"
+    },
+    "startTime": {
+     "label": "開始時間"
+    },
+    "static": {
+     "label": "静止"
+    }
+   },
+   "presets": {
+    "rubber-ball": "ゴムボール",
+    "rock": "岩",
+    "balloon": "風船"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "オブジェクトモーション"

@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">Hindi ma-load ang larawan</string>
     <string name="export_customize">I-customize ang export menu</string>
     <string name="export_transparent_background">Transparent na background</string>
+    <string name="object_physics_bake">Gawing Keyframe</string>
+    <string name="object_physics_baked">Ginawang keyframe ang physics</string>
+    <string name="object_physics_bake_none">Walang maigagawang keyframe. Hindi nagsisimula ang physics sa layer na ito.</string>
     <string name="sprite_open_controller">Buksan ang Controller</string>
     <string name="sprite_record">I-record</string>
     <string name="sprite_run">Takbo</string>

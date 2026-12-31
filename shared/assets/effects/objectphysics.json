@@ -11,7 +11,7 @@
  "category": "other",
  "since": "6.1.1",
  "native": true,
- "description": "Makes the whole layer a solid object that falls, bounces, slides and spins. Before Start Time the layer follows its keyframes; after it, physics moves and turns it. It hits every 2D Collider while that collider is on the timeline, the screen edges, an optional floor, and other Object Physics layers. Pick a hitbox, or keep Auto to follow the visible outline; while the layer is selected the hitbox shows on the preview with dots to drag, tap a small dot on a Custom Polygon edge to add a point and long press a point to delete it. The hitbox never shows in the export. Bake to Keyframes writes the motion as keyframes.",
+ "description": "Makes the whole layer one solid object that falls, bounces and spins after Start Time. It hits 2D Colliders, the screen edges, the floor and other Object Physics layers. Drag the hitbox dots on the preview to change its shape; the hitbox never shows in the export.",
  "params": [
   {
    "id": "startTime",

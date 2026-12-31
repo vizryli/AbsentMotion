@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "ฟิสิกส์",
+    "วัตถุแข็งเกร็ง",
+    "แรงโน้มถ่วง",
+    "การเด้ง",
+    "ตก"
+   ],
+   "name": "ฟิสิกส์วัตถุ",
+   "description": "ทำให้ทั้งเลเยอร์เป็นวัตถุแข็งชิ้นเดียวที่ตก เด้ง และหมุนหลังเวลาเริ่มต้น โดยชนกับ 2D Collider ขอบหน้าจอ พื้น และเลเยอร์ฟิสิกส์วัตถุอื่น ลากจุดของ hitbox บนตัวอย่างเพื่อเปลี่ยนรูปทรง hitbox จะไม่ปรากฏในไฟล์ส่งออก",
+   "params": {
+    "airDrag": {
+     "label": "แรงต้านอากาศ"
+    },
+    "baked": {
+     "label": "แปลงเป็นคีย์เฟรมแล้ว"
+    },
+    "bounce": {
+     "label": "การเด้ง"
+    },
+    "collideObjects": {
+     "label": "ชนกับวัตถุ"
+    },
+    "density": {
+     "label": "ความหนาแน่น"
+    },
+    "floor": {
+     "label": "พื้น"
+    },
+    "floorY": {
+     "label": "ความสูงของพื้น"
+    },
+    "friction": {
+     "label": "แรงเสียดทาน"
+    },
+    "gravity": {
+     "label": "แรงโน้มถ่วง"
+    },
+    "gravityAngle": {
+     "label": "ทิศทาง"
+    },
+    "hitHeight": {
+     "label": "ความสูง"
+    },
+    "hitOffsetX": {
+     "label": "ออฟเซ็ต X"
+    },
+    "hitOffsetY": {
+     "label": "ออฟเซ็ต Y"
+    },
+    "hitRotation": {
+     "label": "การหมุน"
+    },
+    "hitWidth": {
+     "label": "ความกว้าง"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "อัตโนมัติ",
+      "สี่เหลี่ยม",
+      "วงกลม",
+      "สามเหลี่ยม",
+      "รูปหลายเหลี่ยมกำหนดเอง"
+     ]
+    },
+    "lockRotation": {
+     "label": "ล็อกการหมุน"
+    },
+    "screenEdges": {
+     "label": "ขอบหน้าจอ"
+    },
+    "spinDrag": {
+     "label": "แรงต้านการหมุน"
+    },
+    "startSpeedX": {
+     "label": "ความเร็วเริ่มต้น X"
+    },
+    "startSpeedY": {
+     "label": "ความเร็วเริ่มต้น Y"
+    },
+    "startSpin": {
+     "label": "การหมุนเริ่มต้น"
+    },
+    "startTime": {
+     "label": "เวลาเริ่ม"
+    },
+    "static": {
+     "label": "อยู่กับที่"
+    }
+   },
+   "presets": {
+    "rubber-ball": "ลูกบอลยาง",
+    "rock": "ก้อนหิน",
+    "balloon": "ลูกโป่ง"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "การเคลื่อนไหวตามวัตถุ"

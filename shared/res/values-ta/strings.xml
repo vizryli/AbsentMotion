@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">படத்தை ஏற்ற முடியவில்லை</string>
     <string name="export_customize">எக்ஸ்போர்ட் மெனு தனிப்பயன்</string>
     <string name="export_transparent_background">ட்ரான்ஸ்பரன்ட் பேக்ரவுண்ட்</string>
+    <string name="object_physics_bake">கீஃப்ரேம்களாக மாற்று</string>
+    <string name="object_physics_baked">இயற்பியல் கீஃப்ரேம்களாக மாற்றப்பட்டது</string>
+    <string name="object_physics_bake_none">மாற்ற எதுவும் இல்லை. இந்த லேயரில் இயற்பியல் ஒருபோதும் தொடங்குவதில்லை.</string>
     <string name="sprite_open_controller">கன்ட்ரோலர் திற</string>
     <string name="sprite_record">ரெக்கார்டு</string>
     <string name="sprite_run">ஓடு</string>

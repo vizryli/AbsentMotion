@@ -3728,6 +3728,9 @@
     <string name="sprite_import_failed">无法加载图片</string>
     <string name="export_customize">自定义导出菜单</string>
     <string name="export_transparent_background">透明背景</string>
+    <string name="object_physics_bake">转换为关键帧</string>
+    <string name="object_physics_baked">已将物理转换为关键帧</string>
+    <string name="object_physics_bake_none">没有可转换的内容。此图层上的物理从未开始。</string>
     <string name="sprite_open_controller">打开控制器</string>
     <string name="sprite_record">录制</string>
     <string name="sprite_run">跑步</string>

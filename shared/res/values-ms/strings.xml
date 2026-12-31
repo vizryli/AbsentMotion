@@ -3728,6 +3728,9 @@
     <string name="sprite_import_failed">Tidak dapat memuatkan imej</string>
     <string name="export_customize">Sesuaikan menu eksport</string>
     <string name="export_transparent_background">Latar belakang telus</string>
+    <string name="object_physics_bake">Tukar kepada Keyframe</string>
+    <string name="object_physics_baked">Fizik ditukar kepada keyframe</string>
+    <string name="object_physics_bake_none">Tiada apa untuk ditukar. Fizik tidak pernah bermula pada lapisan ini.</string>
     <string name="sprite_open_controller">Buka Controller</string>
     <string name="sprite_record">Rakam</string>
     <string name="sprite_run">Lari</string>

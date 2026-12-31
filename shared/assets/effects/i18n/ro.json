@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Fizică",
+    "Corp rigid",
+    "Gravitație",
+    "Săritură",
+    "Cădere"
+   ],
+   "name": "Fizica obiectului",
+   "description": "Transformă întregul strat într-un obiect solid care cade, sare și se rotește după ora de început. Se lovește de 2D Collider, marginile ecranului, podea și alte straturi cu Fizica obiectului. Trage punctele hitboxului în previzualizare pentru a-i schimba forma; hitboxul nu apare niciodată la export.",
+   "params": {
+    "airDrag": {
+     "label": "Rezistența aerului"
+    },
+    "baked": {
+     "label": "Transformat în cadre cheie"
+    },
+    "bounce": {
+     "label": "Săritură"
+    },
+    "collideObjects": {
+     "label": "Coliziune cu obiecte"
+    },
+    "density": {
+     "label": "Densitate"
+    },
+    "floor": {
+     "label": "Podea"
+    },
+    "floorY": {
+     "label": "Podea Y"
+    },
+    "friction": {
+     "label": "Frecare"
+    },
+    "gravity": {
+     "label": "Gravitație"
+    },
+    "gravityAngle": {
+     "label": "Direcție"
+    },
+    "hitHeight": {
+     "label": "Înălțime"
+    },
+    "hitOffsetX": {
+     "label": "Decalaj X"
+    },
+    "hitOffsetY": {
+     "label": "Decalaj Y"
+    },
+    "hitRotation": {
+     "label": "Rotire"
+    },
+    "hitWidth": {
+     "label": "Lățime"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Automat",
+      "Pătrat",
+      "Cerc",
+      "Triunghi",
+      "Poligon personalizat"
+     ]
+    },
+    "lockRotation": {
+     "label": "Blochează rotirea"
+    },
+    "screenEdges": {
+     "label": "Margini ecran"
+    },
+    "spinDrag": {
+     "label": "Rezistența la rotire"
+    },
+    "startSpeedX": {
+     "label": "Viteză inițială X"
+    },
+    "startSpeedY": {
+     "label": "Viteză inițială Y"
+    },
+    "startSpin": {
+     "label": "Rotire inițială"
+    },
+    "startTime": {
+     "label": "Timp de start"
+    },
+    "static": {
+     "label": "Static"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Minge de cauciuc",
+    "rock": "Piatră",
+    "balloon": "Balon"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Mișcare după obiect"

@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">ইমেজ লোড করা যায়নি</string>
     <string name="export_customize">এক্সপোর্ট মেনু সাজান</string>
     <string name="export_transparent_background">স্বচ্ছ ব্যাকগ্রাউন্ড</string>
+    <string name="object_physics_bake">কীফ্রেমে রূপান্তর করুন</string>
+    <string name="object_physics_baked">ফিজিক্স কীফ্রেমে রূপান্তরিত হয়েছে</string>
+    <string name="object_physics_bake_none">রূপান্তর করার কিছু নেই। এই লেয়ারে ফিজিক্স কখনো শুরু হয় না।</string>
     <string name="sprite_open_controller">কন্ট্রোলার খুলুন</string>
     <string name="sprite_record">রেকর্ড</string>
     <string name="sprite_run">রান</string>

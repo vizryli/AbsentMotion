@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Fizik",
+    "Katı Cisim",
+    "Yerçekimi",
+    "Zıplama",
+    "Düşme"
+   ],
+   "name": "Nesne Fiziği",
+   "description": "Tüm katmanı Başlangıç Zamanı'ndan sonra düşen, seken ve dönen tek bir katı nesneye dönüştürür. 2D Collider'lara, ekran kenarlarına, zemine ve diğer Nesne Fiziği katmanlarına çarpar. Şeklini değiştirmek için önizlemedeki hitbox noktalarını sürükleyin; hitbox dışa aktarmada hiçbir zaman görünmez.",
+   "params": {
+    "airDrag": {
+     "label": "Hava Direnci"
+    },
+    "baked": {
+     "label": "Anahtar Karelere Dönüştürüldü"
+    },
+    "bounce": {
+     "label": "Zıplama"
+    },
+    "collideObjects": {
+     "label": "Nesnelerle Çarpış"
+    },
+    "density": {
+     "label": "Yoğunluk"
+    },
+    "floor": {
+     "label": "Zemin"
+    },
+    "floorY": {
+     "label": "Zemin yüksekliği"
+    },
+    "friction": {
+     "label": "Sürtünme"
+    },
+    "gravity": {
+     "label": "Yerçekimi"
+    },
+    "gravityAngle": {
+     "label": "Yön"
+    },
+    "hitHeight": {
+     "label": "Yükseklik"
+    },
+    "hitOffsetX": {
+     "label": "Kaydırma X"
+    },
+    "hitOffsetY": {
+     "label": "Kaydırma Y"
+    },
+    "hitRotation": {
+     "label": "Döndürme"
+    },
+    "hitWidth": {
+     "label": "Genişlik"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Otomatik",
+      "Kare",
+      "Daire",
+      "Üçgen",
+      "Özel Çokgen"
+     ]
+    },
+    "lockRotation": {
+     "label": "Dönüşü Kilitle"
+    },
+    "screenEdges": {
+     "label": "Ekran kenarları"
+    },
+    "spinDrag": {
+     "label": "Dönüş Direnci"
+    },
+    "startSpeedX": {
+     "label": "Başlangıç Hızı X"
+    },
+    "startSpeedY": {
+     "label": "Başlangıç Hızı Y"
+    },
+    "startSpin": {
+     "label": "Başlangıç Dönüşü"
+    },
+    "startTime": {
+     "label": "Başlangıç zamanı"
+    },
+    "static": {
+     "label": "Sabit"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Lastik Top",
+    "rock": "Kaya",
+    "balloon": "Balon"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Nesne Hareketi"

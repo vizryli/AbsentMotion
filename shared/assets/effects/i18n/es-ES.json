@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Física",
+    "Cuerpo rígido",
+    "Gravedad",
+    "Rebote",
+    "Caída"
+   ],
+   "name": "Física de objeto",
+   "description": "Convierte toda la capa en un objeto sólido que cae, rebota y gira después del tiempo de inicio. Choca con los 2D Collider, los bordes de la pantalla, el suelo y otras capas con Física de objeto. Arrastra los puntos de la hitbox en la vista previa para cambiar su forma; la hitbox nunca aparece al exportar.",
+   "params": {
+    "airDrag": {
+     "label": "Resistencia del aire"
+    },
+    "baked": {
+     "label": "Convertido en fotogramas clave"
+    },
+    "bounce": {
+     "label": "Rebote"
+    },
+    "collideObjects": {
+     "label": "Chocar con objetos"
+    },
+    "density": {
+     "label": "Densidad"
+    },
+    "floor": {
+     "label": "Suelo"
+    },
+    "floorY": {
+     "label": "Altura del suelo"
+    },
+    "friction": {
+     "label": "Fricción"
+    },
+    "gravity": {
+     "label": "Gravedad"
+    },
+    "gravityAngle": {
+     "label": "Dirección"
+    },
+    "hitHeight": {
+     "label": "Alto"
+    },
+    "hitOffsetX": {
+     "label": "Desplazamiento X"
+    },
+    "hitOffsetY": {
+     "label": "Desplazamiento Y"
+    },
+    "hitRotation": {
+     "label": "Rotación"
+    },
+    "hitWidth": {
+     "label": "Ancho"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Automático",
+      "Cuadrado",
+      "Círculo",
+      "Triángulo",
+      "Polígono personalizado"
+     ]
+    },
+    "lockRotation": {
+     "label": "Bloquear rotación"
+    },
+    "screenEdges": {
+     "label": "Bordes de pantalla"
+    },
+    "spinDrag": {
+     "label": "Resistencia al giro"
+    },
+    "startSpeedX": {
+     "label": "Velocidad inicial X"
+    },
+    "startSpeedY": {
+     "label": "Velocidad inicial Y"
+    },
+    "startSpin": {
+     "label": "Giro inicial"
+    },
+    "startTime": {
+     "label": "Tiempo de inicio"
+    },
+    "static": {
+     "label": "Estático"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Pelota de goma",
+    "rock": "Roca",
+    "balloon": "Globo"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Movimiento de objetos"

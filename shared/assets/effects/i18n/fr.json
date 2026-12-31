@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Physique",
+    "Corps rigide",
+    "Gravité",
+    "Rebond",
+    "Chute"
+   ],
+   "name": "Physique d’objet",
+   "description": "Transforme tout le calque en un objet solide qui tombe, rebondit et tourne après l’heure de début. Il heurte les 2D Collider, les bords de l’écran, le sol et les autres calques avec Physique d’objet. Faites glisser les points de la hitbox dans l’aperçu pour changer sa forme ; la hitbox n’apparaît jamais à l’export.",
+   "params": {
+    "airDrag": {
+     "label": "Résistance de l’air"
+    },
+    "baked": {
+     "label": "Converti en images clés"
+    },
+    "bounce": {
+     "label": "Rebond"
+    },
+    "collideObjects": {
+     "label": "Collision avec les objets"
+    },
+    "density": {
+     "label": "Densité"
+    },
+    "floor": {
+     "label": "Sol"
+    },
+    "floorY": {
+     "label": "Hauteur du sol"
+    },
+    "friction": {
+     "label": "Frottement"
+    },
+    "gravity": {
+     "label": "Gravité"
+    },
+    "gravityAngle": {
+     "label": "Direction"
+    },
+    "hitHeight": {
+     "label": "Hauteur"
+    },
+    "hitOffsetX": {
+     "label": "Décalage X"
+    },
+    "hitOffsetY": {
+     "label": "Décalage Y"
+    },
+    "hitRotation": {
+     "label": "Rotation"
+    },
+    "hitWidth": {
+     "label": "Largeur"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Auto",
+      "Carré",
+      "Cercle",
+      "Triangle",
+      "Polygone personnalisé"
+     ]
+    },
+    "lockRotation": {
+     "label": "Bloquer la rotation"
+    },
+    "screenEdges": {
+     "label": "Bords de l’écran"
+    },
+    "spinDrag": {
+     "label": "Résistance à la rotation"
+    },
+    "startSpeedX": {
+     "label": "Vitesse initiale X"
+    },
+    "startSpeedY": {
+     "label": "Vitesse initiale Y"
+    },
+    "startSpin": {
+     "label": "Rotation initiale"
+    },
+    "startTime": {
+     "label": "Heure de début"
+    },
+    "static": {
+     "label": "Statique"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Balle en caoutchouc",
+    "rock": "Rocher",
+    "balloon": "Ballon"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Mouvement de l’objet"

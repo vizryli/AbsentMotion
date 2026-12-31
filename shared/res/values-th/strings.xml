@@ -3728,6 +3728,9 @@
     <string name="sprite_import_failed">โหลดรูปภาพไม่ได้</string>
     <string name="export_customize">ปรับแต่งเมนูส่งออก</string>
     <string name="export_transparent_background">พื้นหลังโปร่งใส</string>
+    <string name="object_physics_bake">แปลงเป็นคีย์เฟรม</string>
+    <string name="object_physics_baked">แปลงฟิสิกส์เป็นคีย์เฟรมแล้ว</string>
+    <string name="object_physics_bake_none">ไม่มีอะไรให้แปลง ฟิสิกส์ไม่เคยเริ่มบนเลเยอร์นี้</string>
     <string name="sprite_open_controller">เปิดตัวควบคุม</string>
     <string name="sprite_record">บันทึก</string>
     <string name="sprite_run">วิ่ง</string>

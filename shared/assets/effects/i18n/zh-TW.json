@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "物理",
+    "剛體",
+    "重力",
+    "彈跳",
+    "落下"
+   ],
+   "name": "物體物理",
+   "description": "把整個圖層變成一個實心物體，在開始時間後落下、彈跳和旋轉。它會碰撞 2D Collider、螢幕邊緣、地面和其他物體物理圖層。在預覽中拖曳碰撞框的點來改變形狀；碰撞框不會出現在匯出中。",
+   "params": {
+    "airDrag": {
+     "label": "空氣阻力"
+    },
+    "baked": {
+     "label": "已轉換為關鍵影格"
+    },
+    "bounce": {
+     "label": "彈跳"
+    },
+    "collideObjects": {
+     "label": "與物體碰撞"
+    },
+    "density": {
+     "label": "密度"
+    },
+    "floor": {
+     "label": "地面"
+    },
+    "floorY": {
+     "label": "地面高度"
+    },
+    "friction": {
+     "label": "摩擦"
+    },
+    "gravity": {
+     "label": "重力"
+    },
+    "gravityAngle": {
+     "label": "方向"
+    },
+    "hitHeight": {
+     "label": "高度"
+    },
+    "hitOffsetX": {
+     "label": "偏移 X"
+    },
+    "hitOffsetY": {
+     "label": "偏移 Y"
+    },
+    "hitRotation": {
+     "label": "旋轉"
+    },
+    "hitWidth": {
+     "label": "寬度"
+    },
+    "hitbox": {
+     "label": "碰撞框",
+     "options": [
+      "自動",
+      "方形",
+      "圓形",
+      "三角形",
+      "自訂多邊形"
+     ]
+    },
+    "lockRotation": {
+     "label": "鎖定旋轉"
+    },
+    "screenEdges": {
+     "label": "螢幕邊緣"
+    },
+    "spinDrag": {
+     "label": "旋轉阻力"
+    },
+    "startSpeedX": {
+     "label": "初速度 X"
+    },
+    "startSpeedY": {
+     "label": "初速度 Y"
+    },
+    "startSpin": {
+     "label": "初始旋轉"
+    },
+    "startTime": {
+     "label": "開始時間"
+    },
+    "static": {
+     "label": "靜止"
+    }
+   },
+   "presets": {
+    "rubber-ball": "橡膠球",
+    "rock": "石頭",
+    "balloon": "氣球"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "物件動態"

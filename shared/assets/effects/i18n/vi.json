@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Vật lý",
+    "Vật rắn",
+    "Trọng lực",
+    "Nảy",
+    "Rơi"
+   ],
+   "name": "Vật lý vật thể",
+   "description": "Biến cả lớp thành một vật rắn rơi, nảy và xoay sau Thời điểm bắt đầu. Nó va chạm với 2D Collider, cạnh màn hình, sàn và các lớp Vật lý vật thể khác. Kéo các chấm hitbox trên bản xem trước để đổi hình dạng; hitbox không bao giờ hiện trong bản xuất.",
+   "params": {
+    "airDrag": {
+     "label": "Lực cản không khí"
+    },
+    "baked": {
+     "label": "Đã chuyển thành keyframe"
+    },
+    "bounce": {
+     "label": "Nảy"
+    },
+    "collideObjects": {
+     "label": "Va chạm với vật thể"
+    },
+    "density": {
+     "label": "Mật độ"
+    },
+    "floor": {
+     "label": "Sàn"
+    },
+    "floorY": {
+     "label": "Độ cao sàn"
+    },
+    "friction": {
+     "label": "Ma sát"
+    },
+    "gravity": {
+     "label": "Trọng lực"
+    },
+    "gravityAngle": {
+     "label": "Hướng"
+    },
+    "hitHeight": {
+     "label": "Chiều cao"
+    },
+    "hitOffsetX": {
+     "label": "Độ lệch X"
+    },
+    "hitOffsetY": {
+     "label": "Độ lệch Y"
+    },
+    "hitRotation": {
+     "label": "Xoay"
+    },
+    "hitWidth": {
+     "label": "Chiều rộng"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Tự động",
+      "Hình vuông",
+      "Hình tròn",
+      "Hình tam giác",
+      "Đa giác tùy chỉnh"
+     ]
+    },
+    "lockRotation": {
+     "label": "Khóa xoay"
+    },
+    "screenEdges": {
+     "label": "Cạnh màn hình"
+    },
+    "spinDrag": {
+     "label": "Lực cản xoay"
+    },
+    "startSpeedX": {
+     "label": "Tốc độ đầu X"
+    },
+    "startSpeedY": {
+     "label": "Tốc độ đầu Y"
+    },
+    "startSpin": {
+     "label": "Xoay ban đầu"
+    },
+    "startTime": {
+     "label": "Thời điểm bắt đầu"
+    },
+    "static": {
+     "label": "Cố định"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Bóng cao su",
+    "rock": "Đá",
+    "balloon": "Bóng bay"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Chuyển động đối tượng"

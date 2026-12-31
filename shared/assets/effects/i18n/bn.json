@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "ফিজিক্স",
+    "দৃঢ় বস্তু",
+    "গ্র্যাভিটি",
+    "বাউন্স",
+    "পতন"
+   ],
+   "name": "অবজেক্ট ফিজিক্স",
+   "description": "পুরো লেয়ারকে একটি শক্ত বস্তু বানায় যা শুরুর সময়ের পরে পড়ে, লাফায় ও ঘোরে। এটি 2D Collider, স্ক্রিনের কিনারা, মেঝে এবং অন্য অবজেক্ট ফিজিক্স লেয়ারে ধাক্কা খায়। আকার বদলাতে প্রিভিউতে hitbox-এর বিন্দুগুলো টেনে আনুন; hitbox এক্সপোর্টে কখনো দেখা যায় না।",
+   "params": {
+    "airDrag": {
+     "label": "বাতাসের বাধা"
+    },
+    "baked": {
+     "label": "কীফ্রেমে রূপান্তরিত"
+    },
+    "bounce": {
+     "label": "বাউন্স"
+    },
+    "collideObjects": {
+     "label": "বস্তুর সাথে ধাক্কা"
+    },
+    "density": {
+     "label": "ঘনত্ব"
+    },
+    "floor": {
+     "label": "মেঝে"
+    },
+    "floorY": {
+     "label": "মেঝের উচ্চতা"
+    },
+    "friction": {
+     "label": "ঘর্ষণ"
+    },
+    "gravity": {
+     "label": "গ্র্যাভিটি"
+    },
+    "gravityAngle": {
+     "label": "দিক"
+    },
+    "hitHeight": {
+     "label": "উচ্চতা"
+    },
+    "hitOffsetX": {
+     "label": "অফসেট X"
+    },
+    "hitOffsetY": {
+     "label": "অফসেট Y"
+    },
+    "hitRotation": {
+     "label": "ঘূর্ণন"
+    },
+    "hitWidth": {
+     "label": "প্রস্থ"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "স্বয়ংক্রিয়",
+      "বর্গ",
+      "বৃত্ত",
+      "ত্রিভুজ",
+      "কাস্টম বহুভুজ"
+     ]
+    },
+    "lockRotation": {
+     "label": "ঘূর্ণন লক করুন"
+    },
+    "screenEdges": {
+     "label": "স্ক্রিনের কিনারা"
+    },
+    "spinDrag": {
+     "label": "ঘূর্ণনের বাধা"
+    },
+    "startSpeedX": {
+     "label": "শুরুর গতি X"
+    },
+    "startSpeedY": {
+     "label": "শুরুর গতি Y"
+    },
+    "startSpin": {
+     "label": "শুরুর ঘূর্ণন"
+    },
+    "startTime": {
+     "label": "শুরুর সময়"
+    },
+    "static": {
+     "label": "স্থির"
+    }
+   },
+   "presets": {
+    "rubber-ball": "রাবারের বল",
+    "rock": "পাথর",
+    "balloon": "বেলুন"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "অবজেক্ট মোশন"

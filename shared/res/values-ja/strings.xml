@@ -3728,6 +3728,9 @@
     <string name="sprite_import_failed">画像を読み込めませんでした</string>
     <string name="export_customize">書き出しメニューをカスタマイズ</string>
     <string name="export_transparent_background">透明な背景</string>
+    <string name="object_physics_bake">キーフレームに変換</string>
+    <string name="object_physics_baked">物理をキーフレームに変換しました</string>
+    <string name="object_physics_bake_none">変換するものがありません。このレイヤーでは物理が始まりません。</string>
     <string name="sprite_open_controller">コントローラーを開く</string>
     <string name="sprite_record">記録</string>
     <string name="sprite_run">走る</string>

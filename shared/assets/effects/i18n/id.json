@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Fisika",
+    "Benda Kaku",
+    "Gravitasi",
+    "Pantul",
+    "Jatuh"
+   ],
+   "name": "Fisika Objek",
+   "description": "Membuat seluruh lapisan menjadi satu benda padat yang jatuh, memantul, dan berputar setelah Waktu Mulai. Benda ini menabrak 2D Collider, tepi layar, lantai, dan lapisan Fisika Objek lainnya. Seret titik hitbox di pratinjau untuk mengubah bentuknya; hitbox tidak pernah tampil di hasil ekspor.",
+   "params": {
+    "airDrag": {
+     "label": "Hambatan Udara"
+    },
+    "baked": {
+     "label": "Diubah jadi Keyframe"
+    },
+    "bounce": {
+     "label": "Pantul"
+    },
+    "collideObjects": {
+     "label": "Bertabrakan dengan Objek"
+    },
+    "density": {
+     "label": "Kepadatan"
+    },
+    "floor": {
+     "label": "Lantai"
+    },
+    "floorY": {
+     "label": "Tinggi lantai"
+    },
+    "friction": {
+     "label": "Gesekan"
+    },
+    "gravity": {
+     "label": "Gravitasi"
+    },
+    "gravityAngle": {
+     "label": "Arah"
+    },
+    "hitHeight": {
+     "label": "Tinggi"
+    },
+    "hitOffsetX": {
+     "label": "Offset X"
+    },
+    "hitOffsetY": {
+     "label": "Offset Y"
+    },
+    "hitRotation": {
+     "label": "Rotasi"
+    },
+    "hitWidth": {
+     "label": "Lebar"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Otomatis",
+      "Persegi",
+      "Lingkaran",
+      "Segitiga",
+      "Poligon Kustom"
+     ]
+    },
+    "lockRotation": {
+     "label": "Kunci Rotasi"
+    },
+    "screenEdges": {
+     "label": "Tepi layar"
+    },
+    "spinDrag": {
+     "label": "Hambatan Putar"
+    },
+    "startSpeedX": {
+     "label": "Kecepatan Awal X"
+    },
+    "startSpeedY": {
+     "label": "Kecepatan Awal Y"
+    },
+    "startSpin": {
+     "label": "Putaran Awal"
+    },
+    "startTime": {
+     "label": "Waktu mulai"
+    },
+    "static": {
+     "label": "Statis"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Bola Karet",
+    "rock": "Batu",
+    "balloon": "Balon"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Gerak Objek"

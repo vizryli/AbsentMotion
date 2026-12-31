@@ -3869,6 +3869,9 @@
     <string name="sprite_import_failed">Nie udało się wczytać obrazu</string>
     <string name="export_customize">Dostosuj menu eksportu</string>
     <string name="export_transparent_background">Przezroczyste tło</string>
+    <string name="object_physics_bake">Zamień na klatki kluczowe</string>
+    <string name="object_physics_baked">Fizykę zamieniono na klatki kluczowe</string>
+    <string name="object_physics_bake_none">Nie ma czego zamieniać. Fizyka na tej warstwie nigdy się nie zaczyna.</string>
     <string name="sprite_open_controller">Otwórz kontroler</string>
     <string name="sprite_record">Nagraj</string>
     <string name="sprite_run">Bieg</string>

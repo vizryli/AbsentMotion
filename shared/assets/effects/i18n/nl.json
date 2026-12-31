@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Fysica",
+    "Star lichaam",
+    "Zwaartekracht",
+    "Stuiteren",
+    "Vallen"
+   ],
+   "name": "Objectfysica",
+   "description": "Maakt van de hele laag één vast voorwerp dat na de starttijd valt, stuitert en draait. Het botst tegen 2D Colliders, de schermranden, de vloer en andere lagen met objectfysica. Sleep de punten van de hitbox in het voorbeeld om de vorm te veranderen; de hitbox is nooit te zien in de export.",
+   "params": {
+    "airDrag": {
+     "label": "Luchtweerstand"
+    },
+    "baked": {
+     "label": "Omgezet naar keyframes"
+    },
+    "bounce": {
+     "label": "Stuiteren"
+    },
+    "collideObjects": {
+     "label": "Botsen met objecten"
+    },
+    "density": {
+     "label": "Dichtheid"
+    },
+    "floor": {
+     "label": "Vloer"
+    },
+    "floorY": {
+     "label": "Vloerhoogte"
+    },
+    "friction": {
+     "label": "Wrijving"
+    },
+    "gravity": {
+     "label": "Zwaartekracht"
+    },
+    "gravityAngle": {
+     "label": "Richting"
+    },
+    "hitHeight": {
+     "label": "Hoogte"
+    },
+    "hitOffsetX": {
+     "label": "Verschuiving X"
+    },
+    "hitOffsetY": {
+     "label": "Verschuiving Y"
+    },
+    "hitRotation": {
+     "label": "Draaiing"
+    },
+    "hitWidth": {
+     "label": "Breedte"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Automatisch",
+      "Vierkant",
+      "Cirkel",
+      "Driehoek",
+      "Eigen veelhoek"
+     ]
+    },
+    "lockRotation": {
+     "label": "Draaiing vergrendelen"
+    },
+    "screenEdges": {
+     "label": "Schermranden"
+    },
+    "spinDrag": {
+     "label": "Draaiweerstand"
+    },
+    "startSpeedX": {
+     "label": "Beginsnelheid X"
+    },
+    "startSpeedY": {
+     "label": "Beginsnelheid Y"
+    },
+    "startSpin": {
+     "label": "Begindraaiing"
+    },
+    "startTime": {
+     "label": "Starttijd"
+    },
+    "static": {
+     "label": "Statisch"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Rubberen bal",
+    "rock": "Steen",
+    "balloon": "Ballon"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Objectbeweging"

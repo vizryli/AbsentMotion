@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "ఫిజిక్స్",
+    "దృఢ వస్తువు",
+    "గ్రావిటీ",
+    "బౌన్స్",
+    "పడటం"
+   ],
+   "name": "ఆబ్జెక్ట్ ఫిజిక్స్",
+   "description": "మొత్తం లేయర్‌ను ఒక గట్టి వస్తువుగా మార్చి, ప్రారంభ సమయం తర్వాత పడేలా, ఎగిరేలా, తిరిగేలా చేస్తుంది. ఇది 2D Collider, స్క్రీన్ అంచులు, నేల మరియు ఇతర ఆబ్జెక్ట్ ఫిజిక్స్ లేయర్‌లను ఢీకొంటుంది. ఆకారాన్ని మార్చడానికి ప్రివ్యూలో hitbox చుక్కలను లాగండి; hitbox ఎగుమతిలో ఎప్పుడూ కనిపించదు.",
+   "params": {
+    "airDrag": {
+     "label": "గాలి నిరోధం"
+    },
+    "baked": {
+     "label": "కీఫ్రేమ్‌లుగా మార్చబడింది"
+    },
+    "bounce": {
+     "label": "బౌన్స్"
+    },
+    "collideObjects": {
+     "label": "వస్తువులతో ఢీకొను"
+    },
+    "density": {
+     "label": "సాంద్రత"
+    },
+    "floor": {
+     "label": "నేల"
+    },
+    "floorY": {
+     "label": "నేల Y"
+    },
+    "friction": {
+     "label": "ఘర్షణ"
+    },
+    "gravity": {
+     "label": "గ్రావిటీ"
+    },
+    "gravityAngle": {
+     "label": "దిశ"
+    },
+    "hitHeight": {
+     "label": "ఎత్తు"
+    },
+    "hitOffsetX": {
+     "label": "ఆఫ్‌సెట్ X"
+    },
+    "hitOffsetY": {
+     "label": "ఆఫ్‌సెట్ Y"
+    },
+    "hitRotation": {
+     "label": "భ్రమణం"
+    },
+    "hitWidth": {
+     "label": "వెడల్పు"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "ఆటో",
+      "చతురస్రం",
+      "వృత్తం",
+      "త్రిభుజం",
+      "అనుకూల బహుభుజి"
+     ]
+    },
+    "lockRotation": {
+     "label": "భ్రమణాన్ని లాక్ చేయండి"
+    },
+    "screenEdges": {
+     "label": "స్క్రీన్ అంచులు"
+    },
+    "spinDrag": {
+     "label": "భ్రమణ నిరోధం"
+    },
+    "startSpeedX": {
+     "label": "ప్రారంభ వేగం X"
+    },
+    "startSpeedY": {
+     "label": "ప్రారంభ వేగం Y"
+    },
+    "startSpin": {
+     "label": "ప్రారంభ భ్రమణం"
+    },
+    "startTime": {
+     "label": "మొదలు సమయం"
+    },
+    "static": {
+     "label": "స్థిరం"
+    }
+   },
+   "presets": {
+    "rubber-ball": "రబ్బరు బంతి",
+    "rock": "రాయి",
+    "balloon": "బెలూన్"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "వస్తువు కదలిక"

@@ -3822,6 +3822,9 @@
     <string name="sprite_import_failed">Não foi possível carregar a imagem</string>
     <string name="export_customize">Personalizar menu de exportação</string>
     <string name="export_transparent_background">Fundo transparente</string>
+    <string name="object_physics_bake">Converter em keyframes</string>
+    <string name="object_physics_baked">Física convertida em keyframes</string>
+    <string name="object_physics_bake_none">Não há nada para converter. A física nunca começa nesta camada.</string>
     <string name="sprite_open_controller">Abrir controlador</string>
     <string name="sprite_record">Gravar</string>
     <string name="sprite_run">Correr</string>

@@ -3728,6 +3728,9 @@
     <string name="sprite_import_failed">Không thể tải ảnh</string>
     <string name="export_customize">Tùy chỉnh menu xuất</string>
     <string name="export_transparent_background">Nền trong suốt</string>
+    <string name="object_physics_bake">Chuyển thành keyframe</string>
+    <string name="object_physics_baked">Đã chuyển vật lý thành keyframe</string>
+    <string name="object_physics_bake_none">Không có gì để chuyển. Vật lý không bao giờ bắt đầu trên lớp này.</string>
     <string name="sprite_open_controller">Mở bộ điều khiển</string>
     <string name="sprite_record">Ghi</string>
     <string name="sprite_run">Chạy</string>

@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "Physik",
+    "Starrkörper",
+    "Schwerkraft",
+    "Abprall",
+    "Fallen"
+   ],
+   "name": "Objektphysik",
+   "description": "Macht die ganze Ebene zu einem festen Körper, der nach der Startzeit fällt, springt und sich dreht. Er stößt an 2D Collider, die Bildschirmränder, den Boden und andere Ebenen mit Objektphysik. Zieh die Punkte der Hitbox in der Vorschau, um ihre Form zu ändern; die Hitbox ist im Export nie zu sehen.",
+   "params": {
+    "airDrag": {
+     "label": "Luftwiderstand"
+    },
+    "baked": {
+     "label": "In Keyframes umgewandelt"
+    },
+    "bounce": {
+     "label": "Abprall"
+    },
+    "collideObjects": {
+     "label": "Mit Objekten kollidieren"
+    },
+    "density": {
+     "label": "Dichte"
+    },
+    "floor": {
+     "label": "Boden"
+    },
+    "floorY": {
+     "label": "Bodenhöhe"
+    },
+    "friction": {
+     "label": "Reibung"
+    },
+    "gravity": {
+     "label": "Schwerkraft"
+    },
+    "gravityAngle": {
+     "label": "Richtung"
+    },
+    "hitHeight": {
+     "label": "Höhe"
+    },
+    "hitOffsetX": {
+     "label": "Versatz X"
+    },
+    "hitOffsetY": {
+     "label": "Versatz Y"
+    },
+    "hitRotation": {
+     "label": "Drehung"
+    },
+    "hitWidth": {
+     "label": "Breite"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "Automatisch",
+      "Quadrat",
+      "Kreis",
+      "Dreieck",
+      "Eigenes Polygon"
+     ]
+    },
+    "lockRotation": {
+     "label": "Drehung sperren"
+    },
+    "screenEdges": {
+     "label": "Bildschirmränder"
+    },
+    "spinDrag": {
+     "label": "Drehwiderstand"
+    },
+    "startSpeedX": {
+     "label": "Startgeschwindigkeit X"
+    },
+    "startSpeedY": {
+     "label": "Startgeschwindigkeit Y"
+    },
+    "startSpin": {
+     "label": "Startdrehung"
+    },
+    "startTime": {
+     "label": "Startzeit"
+    },
+    "static": {
+     "label": "Statisch"
+    }
+   },
+   "presets": {
+    "rubber-ball": "Gummiball",
+    "rock": "Stein",
+    "balloon": "Ballon"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "Objektbewegung"

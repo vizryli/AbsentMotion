@@ -6528,6 +6528,103 @@
     }
    }
   },
+  "objectphysics": {
+   "aliases": [
+    "فیزیک",
+    "جسم صلب",
+    "گرانش",
+    "پرش",
+    "سقوط"
+   ],
+   "name": "فیزیک شیء",
+   "description": "کل لایه را به یک جسم جامد تبدیل می‌کند که بعد از زمان شروع می‌افتد، جهش می‌کند و می‌چرخد. با 2D Collider، لبه‌های صفحه، کف و لایه‌های دیگر فیزیک شیء برخورد می‌کند. برای تغییر شکل، نقطه‌های hitbox را در پیش‌نمایش بکشید؛ hitbox هرگز در خروجی دیده نمی‌شود.",
+   "params": {
+    "airDrag": {
+     "label": "مقاومت هوا"
+    },
+    "baked": {
+     "label": "تبدیل‌شده به کی‌فریم"
+    },
+    "bounce": {
+     "label": "پرش"
+    },
+    "collideObjects": {
+     "label": "برخورد با اشیا"
+    },
+    "density": {
+     "label": "چگالی"
+    },
+    "floor": {
+     "label": "کف"
+    },
+    "floorY": {
+     "label": "ارتفاع کف"
+    },
+    "friction": {
+     "label": "اصطکاک"
+    },
+    "gravity": {
+     "label": "گرانش"
+    },
+    "gravityAngle": {
+     "label": "جهت"
+    },
+    "hitHeight": {
+     "label": "ارتفاع"
+    },
+    "hitOffsetX": {
+     "label": "جابه‌جایی X"
+    },
+    "hitOffsetY": {
+     "label": "جابه‌جایی Y"
+    },
+    "hitRotation": {
+     "label": "چرخش"
+    },
+    "hitWidth": {
+     "label": "عرض"
+    },
+    "hitbox": {
+     "label": "Hitbox",
+     "options": [
+      "خودکار",
+      "مربع",
+      "دایره",
+      "مثلث",
+      "چندضلعی سفارشی"
+     ]
+    },
+    "lockRotation": {
+     "label": "قفل چرخش"
+    },
+    "screenEdges": {
+     "label": "لبه‌های صفحه"
+    },
+    "spinDrag": {
+     "label": "مقاومت چرخش"
+    },
+    "startSpeedX": {
+     "label": "سرعت اولیه X"
+    },
+    "startSpeedY": {
+     "label": "سرعت اولیه Y"
+    },
+    "startSpin": {
+     "label": "چرخش اولیه"
+    },
+    "startTime": {
+     "label": "زمان شروع"
+    },
+    "static": {
+     "label": "ثابت"
+    }
+   },
+   "presets": {
+    "rubber-ball": "توپ لاستیکی",
+    "rock": "سنگ",
+    "balloon": "بادکنک"
+   }
+  },
   "objecttrack": {
    "aliases": [
     "حرکت شیء"

@@ -129,7 +129,7 @@ class ObjectPhysicsTest {
     }
 
     @Test fun movingCollidersCarryObjects() {
-        val keys = XmlNode("location").withKeyframes(listOf(Keyframe(0f, "500,900,0", "linear"), Keyframe(0.5f, "500,500,0", "linear")))
+        val keys = XmlNode("location").withKeyframes(listOf(Keyframe(0f, "500,900,0"), Keyframe(0.5f, "500,500,0")))
         val lift = Layer(XmlNode("nullobj", mapOf("id" to "9", "startTime" to "0", "endTime" to "6000"), listOf(collider(0, 400f, 40f))))
             .withElement(PropRef.Location, keys)
         val s = scene(box(1, 500f, 700f, 20f, ".rect", physics("bounce" to "0", "screenEdges" to "false", "gravity" to "20")), lift)

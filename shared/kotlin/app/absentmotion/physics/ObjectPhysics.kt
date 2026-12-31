@@ -1,6 +1,10 @@
 package app.absentmotion.physics
 
 import org.dyn4j.collision.Filter
+import org.dyn4j.collision.continuous.TimeOfImpact
+import org.dyn4j.collision.narrowphase.Gjk
+import org.dyn4j.collision.narrowphase.Penetration
+import org.dyn4j.collision.narrowphase.Separation
 import org.dyn4j.dynamics.Body
 import org.dyn4j.dynamics.BodyFixture
 import org.dyn4j.dynamics.ContinuousDetectionMode
@@ -8,9 +12,11 @@ import org.dyn4j.geometry.Convex
 import org.dyn4j.geometry.Geometry
 import org.dyn4j.geometry.MassType
 import org.dyn4j.geometry.Polygon
+import org.dyn4j.geometry.Transform
 import org.dyn4j.geometry.Vector2
 import org.dyn4j.world.ValueMixer
 import org.dyn4j.world.World
+import org.dyn4j.world.listener.TimeOfImpactListenerAdapter
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.floor
@@ -105,6 +111,8 @@ internal class ObjectPhysicsSimulation(
     private val snapshots = ArrayList<FloatArray>()
     private val t0: Double
     private var step = 0
+    private val impacts = ArrayList<Pair<Body, Body>>()
+    private val gjk = Gjk()
 
     init {
         world.setGravity(0.0, 0.0)
@@ -113,6 +121,12 @@ internal class ObjectPhysicsSimulation(
         world.settings.velocityConstraintSolverIterations = 10
         world.settings.positionConstraintSolverIterations = 6
         world.settings.isAtRestDetectionEnabled = false
+        world.addTimeOfImpactListener(object : TimeOfImpactListenerAdapter<Body>() {
+            override fun collision(body1: Body, body2: Body, toi: TimeOfImpact): Boolean {
+                impacts.add(body1 to body2)
+                return true
+            }
+        })
         t0 = objects.minOfOrNull { it.startMs } ?: 0.0
         val w = width.coerceAtLeast(1.0) / ppm
         val h = height.coerceAtLeast(1.0) / ppm
@@ -285,6 +299,49 @@ internal class ObjectPhysicsSimulation(
         }
     }
 
+    private fun impactNormal(a: Body, b: Body): Vector2? {
+        val back = Transform(a.transform)
+        val relative = a.linearVelocity.difference(b.linearVelocity)
+        if (relative.isZero) return null
+        relative.normalize()
+        back.translate(-relative.x * 0.01, -relative.y * 0.01)
+        var best: Vector2? = null
+        var nearest = Double.MAX_VALUE
+        for (fa in a.fixtures) for (fb in b.fixtures) {
+            if (!fa.filter.isAllowed(fb.filter)) continue
+            val separation = Separation()
+            if (gjk.distance(fa.shape, back, fb.shape, b.transform, separation)) {
+                if (separation.distance < nearest) {
+                    nearest = separation.distance
+                    best = separation.normal.copy()
+                }
+            } else {
+                val penetration = Penetration()
+                if (gjk.detect(fa.shape, back, fb.shape, b.transform, penetration) && -penetration.depth < nearest) {
+                    nearest = -penetration.depth
+                    best = penetration.normal.copy()
+                }
+            }
+        }
+        return best
+    }
+
+    private fun stopAtImpact(a: Body, b: Body) {
+        val n = impactNormal(a, b) ?: return
+        val va = a.linearVelocity
+        val vb = b.linearVelocity
+        val approach = (va.x - vb.x) * n.x + (va.y - vb.y) * n.y
+        if (approach <= 0.0) return
+        val ia = a.mass.inverseMass
+        val ib = b.mass.inverseMass
+        if (ia + ib <= 0.0) return
+        val bounce = max(a.fixtures.maxOf { it.restitution }, b.fixtures.maxOf { it.restitution })
+        val e = if (approach > 0.5) bounce else 0.0
+        val j = (1.0 + e) * approach / (ia + ib)
+        a.setLinearVelocity(va.x - j * ia * n.x, va.y - j * ia * n.y)
+        if (ib > 0.0) b.setLinearVelocity(vb.x + j * ib * n.x, vb.y + j * ib * n.y)
+    }
+
     private fun capture(): FloatArray {
         val out = FloatArray(states.size * 3) { Float.NaN }
         for ((i, s) in states.withIndex()) {
@@ -307,7 +364,9 @@ internal class ObjectPhysicsSimulation(
     private fun advance() {
         val ms = t0 + step * dt * 1000.0
         sync(ms)
+        impacts.clear()
         world.step(1, dt)
+        for ((a, b) in impacts) stopAtImpact(a, b)
         step++
         val after = t0 + step * dt * 1000.0
         for (c in colliderStates) if (c.inWorld && c.spec.moving) {

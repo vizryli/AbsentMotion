@@ -3775,6 +3775,9 @@
     <string name="sprite_import_failed">Kan de afbeelding niet laden</string>
     <string name="export_customize">Exportmenu aanpassen</string>
     <string name="export_transparent_background">Transparante achtergrond</string>
+    <string name="object_physics_bake">Omzetten naar keyframes</string>
+    <string name="object_physics_baked">Fysica omgezet naar keyframes</string>
+    <string name="object_physics_bake_none">Niets om om te zetten. De fysica start nooit op deze laag.</string>
     <string name="sprite_open_controller">Controller openen</string>
     <string name="sprite_record">Opnemen</string>
     <string name="sprite_run">Rennen</string>
