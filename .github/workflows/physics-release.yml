@@ -1,0 +1,150 @@
+name: physics-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      skia_only:
+        description: Only build and cache Skia
+        type: boolean
+        default: false
+      flavour:
+        description: foss (Android 13+) or compat (Android 8 to 12)
+        default: foss
+      release_tag:
+        description: Publish a GitHub Release with this tag (empty means no release)
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    container: debian:trixie
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      ANDROID_HOME: /opt/android-sdk
+      ANDROID_NDK: /opt/android-sdk/ndk/30.0.16248370
+      SKIA_VARIANT: ${{ inputs.flavour == 'compat' && 'compat' || '' }}
+      SKIA_OUT: ${{ inputs.flavour == 'compat' && 'android-arm64-compat' || 'android-arm64' }}
+    steps:
+      - name: Install packages
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends git ca-certificates curl unzip xz-utils bzip2 zstd python3 python3-numpy python3-pil python3-fonttools build-essential clang lld ninja-build openjdk-21-jdk-headless
+          curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg -o /usr/share/keyrings/githubcli-archive-keyring.gpg
+          echo "deb [signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" > /etc/apt/sources.list.d/github-cli.list
+          apt-get update
+          apt-get install -y --no-install-recommends gh
+      - name: Free disk space
+        run: df -h /
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          submodules: recursive
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - name: Install the Android SDK
+        run: |
+          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          curl -fsSL -o /tmp/cmdline-tools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          echo '2d2d50857e4eb553af5a6dc3ad507a17adf43d115264b1afc116f95c92e5e258  /tmp/cmdline-tools.zip' | sha256sum -c -
+          unzip -q /tmp/cmdline-tools.zip -d /tmp/cmdline-tools
+          mv /tmp/cmdline-tools/cmdline-tools "$ANDROID_HOME/cmdline-tools/latest"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-37.0" "build-tools;37.0.0" "cmake;3.31.6" "ndk;30.0.16248370"
+      - name: Prepare the source
+        run: |
+          rm -rf third_party/whisper.cpp/models third_party/whisper.cpp/examples third_party/whisper.cpp/bindings third_party/ncnn/examples third_party/ncnn/benchmark third_party/ncnn/python third_party/ncnn/images
+          echo 'org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64' >> gradle.properties
+      - name: Restore Skia
+        id: skia
+        uses: actions/cache/restore@v4
+        with:
+          path: third_party/skia
+          key: skia-${{ env.SKIA_OUT }}-${{ hashFiles('tools/build_skia.sh', 'tools/skia-args.gn', 'tools/skia-patches/**', 'tools/skia_sync.py', 'tools/build_gn.sh') }}
+      - name: Build Skia
+        if: steps.skia.outputs.cache-hit != 'true'
+        run: |
+          tools/build_skia.sh $SKIA_VARIANT
+          rm -rf third_party/skia/out/$SKIA_OUT/obj third_party/skia/out/$SKIA_OUT/gen
+          find third_party/skia -name .git -prune -o -name '*.o' -print -delete | wc -l
+          du -sh third_party/skia
+      - name: Save Skia
+        if: steps.skia.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: third_party/skia
+          key: ${{ steps.skia.outputs.cache-primary-key }}
+      - name: Gradle cache
+        if: ${{ !inputs.skia_only }}
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('**/*.gradle.kts', 'gradle/**') }}
+      - name: Effect lint
+        if: ${{ !inputs.skia_only }}
+        run: python3 tools/effect_lint.py
+      - name: Unit tests
+        if: ${{ !inputs.skia_only }}
+        run: ./gradlew :app:testFossDebugUnitTest --no-daemon -q
+      - name: Failed unit tests
+        if: ${{ failure() && !inputs.skia_only }}
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          for f in sorted(pathlib.Path("android/build/test-results").rglob("*.xml")):
+              try: tree = ET.parse(f)
+              except ET.ParseError: continue
+              for case in tree.iter("testcase"):
+                  for kind in ("failure", "error"):
+                      for node in case.findall(kind):
+                          print(f"::error::{case.get('classname')}.{case.get('name')}: {(node.get('message') or '')[:300]}")
+                          print("\n".join((node.text or "").splitlines()[:40]))
+          PY
+      - name: Signing file
+        if: ${{ !inputs.skia_only }}
+        env:
+          KEYSTORE_B64: ${{ secrets.AM_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.AM_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.AM_KEY_ALIAS }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/keys/release.p12"
+          {
+            echo "storeFile=$RUNNER_TEMP/keys/release.p12"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEYSTORE_PASSWORD"
+          } > signing.properties
+      - name: Build the signed APK
+        if: ${{ !inputs.skia_only }}
+        run: |
+          if [ "${{ inputs.flavour }}" = compat ]; then task=:app:assembleCompatRelease; dir=compat; else task=:app:assembleFossRelease; dir=foss; fi
+          ./gradlew -PamTest=true $task --no-daemon
+          ls -la android/build/outputs/apk/$dir/release/
+          cp android/build/outputs/apk/$dir/release/*.apk "$RUNNER_TEMP/AbsentMotion-physics.apk"
+          rm -f signing.properties
+      - name: Verify the signature
+        if: ${{ !inputs.skia_only }}
+        run: |
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$RUNNER_TEMP/AbsentMotion-physics.apk"
+          cp "$RUNNER_TEMP/AbsentMotion-physics.apk" "$RUNNER_TEMP/AbsentMotion-physics.zip"
+          sha256sum "$RUNNER_TEMP/AbsentMotion-physics.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !inputs.skia_only }}
+        with:
+          name: physics-apk
+          path: ${{ runner.temp }}/AbsentMotion-physics.zip
+          compression-level: 0
+      - name: Publish the release
+        if: ${{ !inputs.skia_only && inputs.release_tag != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ inputs.release_tag }}" "$RUNNER_TEMP/AbsentMotion-physics.zip" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "AbsentMotion with Object Physics (${{ inputs.release_tag }})" \
+            --notes "Test build of the object-physics branch. AbsentMotion-physics.zip is the signed APK renamed to .zip: rename it back to .apk and install it. It installs as a separate app called AbsentMotion Test."
