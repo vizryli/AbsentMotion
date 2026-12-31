@@ -34,7 +34,7 @@ import kotlin.math.sin
 
 
 internal fun hasTextPhysics(node: XmlNode): Boolean {
-    if (node.name == "effect" && node["id"] == TEXT_PHYSICS_EFFECT && node["hidden"] != "true") return true
+    if (node.name == "effect" && (node["id"] == TEXT_PHYSICS_EFFECT || node["id"] == OBJECT_PHYSICS_EFFECT) && node["hidden"] != "true") return true
     return node.children.any(::hasTextPhysics)
 }
 
@@ -57,10 +57,13 @@ internal class PhysicsTextCache(private val maxEntries: Int = 8) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<CacheKey, TextPhysicsSimulation>): Boolean = size > maxEntries && eldest.key !in touched
     }
 
+    private val objects = ObjectPhysicsCache()
+
     @Synchronized
     fun reset() {
         cache.clear()
         touched.clear()
+        objects.reset()
     }
 
     fun apply(
@@ -70,7 +73,9 @@ internal class PhysicsTextCache(private val maxEntries: Int = 8) {
         textGlyphs: (Long, Double) -> FloatArray?,
         setTextGlyphs: (Long, FloatArray?) -> Boolean,
         layerOutline: (Long, Double) -> String? = { _, _ -> null },
+        setLayerPose: (Long, FloatArray?) -> Boolean = { _, _ -> false },
     ) {
+        objects.apply(scene, timeMs, setLayerPose, layerOutline)
         synchronized(this) { touched.clear() }
         walk(scene, timeMs.toDouble(), depth = 0, layerMatrix, textGlyphs, setTextGlyphs, layerOutline)
     }

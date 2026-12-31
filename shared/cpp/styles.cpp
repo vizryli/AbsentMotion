@@ -280,6 +280,10 @@ Placement OwnAt(const Layer& l, double timeMs) {
     const float tx = l.tilt.get(0, t, 0), ty = l.tilt.get(1, t, 0);
     if (tx != 0 || ty != 0) p.tilt = Tilted(tx, ty);
     ApplyMotion(l, timeMs, &p);
+    if (l.physicsPose.size() >= 3 && std::isfinite(l.physicsPose[0]) && std::isfinite(l.physicsPose[1]) && std::isfinite(l.physicsPose[2])) {
+        p.location = {l.physicsPose[0], l.physicsPose[1]};
+        p.rotation = l.physicsPose[2];
+    }
     return p;
 }
 

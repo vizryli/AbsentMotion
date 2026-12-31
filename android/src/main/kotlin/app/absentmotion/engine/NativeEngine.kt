@@ -123,6 +123,8 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
 
     fun setTextGlyphs(layerId: Long, values: FloatArray?): Boolean = nativeSetTextGlyphs(handle, layerId, values)
 
+    fun setLayerPose(layerId: Long, values: FloatArray?): Boolean = nativeSetLayerPose(handle, layerId, values)
+
     internal fun applyTextPhysics(cache: app.absentmotion.editor.PhysicsTextCache, scene: app.absentmotion.model.Scene, timeMs: Int) {
         cache.apply(
             scene,
@@ -131,6 +133,7 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
             textGlyphs = ::textGlyphs,
             setTextGlyphs = ::setTextGlyphs,
             layerOutline = ::layerOutline,
+            setLayerPose = ::setLayerPose,
         )
     }
 
@@ -242,6 +245,7 @@ class NativeEngine(internal val backend: Backend) : AutoCloseable {
         @JvmStatic private external fun nativeLayerOutline(engine: Long, layerId: Long, timeMs: Double): String?
         @JvmStatic private external fun nativeTextGlyphs(engine: Long, layerId: Long, timeMs: Double): FloatArray?
         @JvmStatic private external fun nativeSetTextGlyphs(engine: Long, layerId: Long, values: FloatArray?): Boolean
+        @JvmStatic private external fun nativeSetLayerPose(engine: Long, layerId: Long, values: FloatArray?): Boolean
         @JvmStatic private external fun nativeHitTest(engine: Long, x: Float, y: Float, timeMs: Double): Long
         @JvmStatic private external fun nativeStill(engine: Long, timeMs: Double, width: Int, height: Int): ByteArray?
         @JvmStatic private external fun nativePreviewStill(engine: Long, timeMs: Double, width: Int, height: Int, accurateBlur: Boolean): ByteArray?

@@ -248,6 +248,7 @@
  "fontweight",
  "textspacing",
  "textblips",
+ "objectphysics",
  "textphysics",
  "countupdown",
  "timecode",

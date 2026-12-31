@@ -9,6 +9,7 @@ Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stan
 ## [Unreleased]
 
 ### Added
+- Effects: Object Physics, a native effect that turns a whole picture, shape, drawing, group or text layer into one solid body using the same dyn4j engine as Text Physics. It falls, bounces and spins after its Start Time, hits every 2D Collider while it is on the timeline, the screen edges, an optional floor and other Object Physics layers, has an Auto, Box, Circle, Triangle or Custom Polygon hitbox you can drag on the preview, three presets and a Bake to Keyframes button. See docs/OBJECT_PHYSICS.md.
 - Burmese (မြန်မာ) as a language. Names and descriptions of effects are still in English. Contributed by [kaleedbg-cloud](https://github.com/kaleedbg-cloud) (#221).
 - Objects: Adjustment block, a layer over the whole frame whose effects change everything beneath it, for example across a cut. It is a new tile after the others (#199). Contributed by [krutkrutaya](https://github.com/krutkrutaya) (#226).
 - AI control on computers: export only a time range, export a GIF, any frame rate up to 240, a chosen file path (an existing file is never replaced), draw a frame by its number, show or hide a layer (#226).

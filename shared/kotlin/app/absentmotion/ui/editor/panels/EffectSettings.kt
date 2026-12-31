@@ -175,6 +175,7 @@ internal fun EffectSettings(state: EditorState, layer: Layer, instance: XmlNode,
         }
     }
     if (mix && deskLayout) MixPiecesRow(state, layer, enabled)
+    if (definition.key == "objectphysics") ObjectPhysicsRow(state, layer, enabled)
 }
 
 @Composable
@@ -246,7 +247,7 @@ internal fun EffectDefinition.mixesPieces(instance: XmlNode, t: Float): Boolean 
     key in PieceEffects && (key != "particles" || instance.effectProperty("depth")?.valueAt(t) == "true")
 
 private val MovesTheLayer = setOf("autoshake", "echo", "facetrack", "movealongpath", "objecttrack", "offset", "oscillate", "parenthelper", "pulseopacity", "pulsesize",
-    "randomdisplace", "randomjitter", "rastertransform", "scaleassist", "shutterblur", "spin", "stabilizer", "stretchaxis", "swing", "textphysics", "timequant", "spritecontroller", "collider2d")
+    "randomdisplace", "randomjitter", "rastertransform", "scaleassist", "shutterblur", "spin", "stabilizer", "stretchaxis", "swing", "textphysics", "objectphysics", "timequant", "spritecontroller", "collider2d")
 
 private val EffectParam.tall: Boolean get() = kind == "float" || kind == "angle" || kind == "point"
 

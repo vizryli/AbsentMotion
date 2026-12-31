@@ -155,7 +155,8 @@ internal val LocalLayerKind = androidx.compose.runtime.staticCompositionLocalOf<
 
 internal fun EffectDefinition.usable(blocked: String?, layerKind: String? = null): Boolean =
     available && (blocked == null || category != blocked || id in ModelEffects3d) &&
-        (layerKind == null || id != "absent.textphysics" || layerKind == "text")
+        (layerKind == null || id != "absent.textphysics" || layerKind == "text") &&
+        (layerKind == null || id != "absent.objectphysics" || layerKind !in setOf("audio", "camera", "light", "nullobj"))
 
 internal fun blockedCategory(layer: app.absentmotion.model.Layer?): String? = if (layer?.kind == "model") "3d" else null
 

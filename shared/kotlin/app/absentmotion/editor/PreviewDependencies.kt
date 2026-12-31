@@ -8,6 +8,7 @@ import app.absentmotion.model.isMask
 import app.absentmotion.model.leansOnBelow
 
 internal const val TEXT_PHYSICS_EFFECT = "absent.textphysics"
+internal const val OBJECT_PHYSICS_EFFECT = "absent.objectphysics"
 
 internal fun previewOrder(last: Int, playhead: Int, run: Int = 1): List<Int> {
     val end = last.coerceAtLeast(0)
@@ -78,6 +79,15 @@ private fun Scene.addColliderUsers(users: HashMap<String, MutableSet<String>>) {
     for (layer in layers) if (layer.enabledColliders().isNotEmpty()) for (text in texts) if (text.id != layer.id) users.getOrPut(layer.id.toString()) { mutableSetOf() } += text.id.toString()
 }
 
+private fun Scene.addObjectPhysicsUsers(users: HashMap<String, MutableSet<String>>) {
+    val objects = layers.filter { layer -> layer.effects.any { it["id"] == OBJECT_PHYSICS_EFFECT && it["hidden"] != "true" } }
+    if (objects.isEmpty()) return
+    for (layer in layers) {
+        if (layer.enabledColliders().isEmpty() && objects.none { it.id == layer.id }) continue
+        for (target in objects) if (target.id != layer.id) users.getOrPut(layer.id.toString()) { mutableSetOf() } += target.id.toString()
+    }
+}
+
 internal fun previewDirtyRanges(before: Scene, after: Scene): List<IntRange> {
     val whole = listOf(0..maxOf(before.lastFrame, after.lastFrame))
     if (before.visualHeader() != after.visualHeader()) return whole
@@ -96,6 +106,8 @@ internal fun previewDirtyRanges(before: Scene, after: Scene): List<IntRange> {
     after.addBelowUsers(users)
     before.addColliderUsers(users)
     after.addColliderUsers(users)
+    before.addObjectPhysicsUsers(users)
+    after.addObjectPhysicsUsers(users)
     val dirty = (previous.keys + current.keys).filter { !sameVisual(previous[it]?.node, current[it]?.node) }.toMutableSet()
     val queue = ArrayDeque(dirty.flatMap { id -> listOf(id) + listOfNotNull(previous[id], current[id]).flatMap { it.node.innerIds() } })
     while (queue.isNotEmpty()) users[queue.removeFirst()]?.forEach { if (dirty.add(it)) queue.addLast(it) }

@@ -148,6 +148,8 @@ public:
     virtual std::vector<float> textGlyphs(int64_t layerId, double timeMs) = 0;
 
     virtual bool setTextGlyphs(int64_t layerId, const std::vector<float>& values) = 0;
+
+    virtual bool setLayerPose(int64_t layerId, const std::vector<float>& values) = 0;
 };
 
 }

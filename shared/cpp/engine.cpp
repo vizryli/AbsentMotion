@@ -367,6 +367,7 @@ public:
     bool layerOutline(int64_t layerId, double timeMs, std::string* svg) override;
     std::vector<float> textGlyphs(int64_t layerId, double timeMs) override;
     bool setTextGlyphs(int64_t layerId, const std::vector<float>& values) override;
+    bool setLayerPose(int64_t layerId, const std::vector<float>& values) override;
 
 private:
     bool initVulkan(std::string* error);
@@ -2054,6 +2055,15 @@ bool EngineImpl::setTextGlyphs(int64_t layerId, const std::vector<float>& values
     Layer* layer = FindMutableLayer(fScene.layers, layerId);
     if (!layer) return false;
     layer->textGlyphs = values;
+    fShown.forget();
+    return true;
+}
+
+bool EngineImpl::setLayerPose(int64_t layerId, const std::vector<float>& values) {
+    Layer* layer = FindMutableLayer(fScene.layers, layerId);
+    if (!layer) return false;
+    if (layer->physicsPose == values) return true;
+    layer->physicsPose = values;
     fShown.forget();
     return true;
 }

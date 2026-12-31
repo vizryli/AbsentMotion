@@ -236,6 +236,7 @@ struct Layer {
     Stroke stroke;
     std::shared_ptr<TextLayout> text;
     std::vector<float> textGlyphs;
+    std::vector<float> physicsPose;
     SkPath outline;
     std::vector<Edge> borders;
     Edge shadow;

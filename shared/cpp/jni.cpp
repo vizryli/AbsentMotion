@@ -474,6 +474,18 @@ JNIEXPORT jboolean JNICALL JNI_FN(nativeSetTextGlyphs)(JNIEnv* env, jclass, jlon
     return engineOf(engine)->setTextGlyphs(layerId, data) ? JNI_TRUE : JNI_FALSE;
 }
 
+JNIEXPORT jboolean JNICALL JNI_FN(nativeSetLayerPose)(JNIEnv* env, jclass, jlong engine, jlong layerId, jfloatArray values) {
+    std::vector<float> data;
+    if (values) {
+        const jsize n = env->GetArrayLength(values);
+        if (n > 0) {
+            data.resize((size_t)n);
+            env->GetFloatArrayRegion(values, 0, n, data.data());
+        }
+    }
+    return engineOf(engine)->setLayerPose(layerId, data) ? JNI_TRUE : JNI_FALSE;
+}
+
 JNIEXPORT jlong JNICALL JNI_FN(nativeHitTest)(JNIEnv*, jclass, jlong engine, jfloat x, jfloat y, jdouble timeMs) {
     return engineOf(engine)->hitTest(x, y, timeMs);
 }

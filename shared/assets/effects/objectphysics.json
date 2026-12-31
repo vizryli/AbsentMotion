@@ -1,0 +1,275 @@
+{
+ "id": "objectphysics",
+ "name": "Object Physics",
+ "aliases": [
+  "Physics",
+  "Rigid Body",
+  "Gravity",
+  "Bounce",
+  "Fall"
+ ],
+ "category": "other",
+ "since": "6.1.1",
+ "native": true,
+ "description": "Makes the whole layer a solid object that falls, bounces, slides and spins. Before Start Time the layer follows its keyframes; after it, physics moves and turns it. It hits every 2D Collider while that collider is on the timeline, the screen edges, an optional floor, and other Object Physics layers. Pick a hitbox, or keep Auto to follow the visible outline; while the layer is selected the hitbox shows on the preview with dots to drag, tap a small dot on a Custom Polygon edge to add a point and long press a point to delete it. The hitbox never shows in the export. Bake to Keyframes writes the motion as keyframes.",
+ "params": [
+  {
+   "id": "startTime",
+   "label": "Start Time",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 3600,
+   "step": 0.01,
+   "unit": "s",
+   "layerTime": true
+  },
+  {
+   "id": "gravity",
+   "label": "Gravity",
+   "type": "float",
+   "default": 9.8,
+   "min": 0,
+   "max": 50,
+   "step": 0.1
+  },
+  {
+   "id": "gravityAngle",
+   "label": "Direction",
+   "type": "angle",
+   "default": 90,
+   "min": -180,
+   "max": 180,
+   "step": 1
+  },
+  {
+   "id": "bounce",
+   "label": "Bounciness",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "step": 0.01,
+   "percent": true
+  },
+  {
+   "id": "friction",
+   "label": "Friction",
+   "type": "float",
+   "default": 0.5,
+   "min": 0,
+   "max": 4,
+   "step": 0.01
+  },
+  {
+   "id": "density",
+   "label": "Density",
+   "type": "float",
+   "default": 1,
+   "min": 0.05,
+   "max": 20,
+   "step": 0.05
+  },
+  {
+   "id": "startSpeedX",
+   "label": "Start Speed X",
+   "type": "float",
+   "default": 0,
+   "min": -10000,
+   "max": 10000,
+   "step": 1,
+   "section": "Start"
+  },
+  {
+   "id": "startSpeedY",
+   "label": "Start Speed Y",
+   "type": "float",
+   "default": 0,
+   "min": -10000,
+   "max": 10000,
+   "step": 1,
+   "section": "Start"
+  },
+  {
+   "id": "startSpin",
+   "label": "Start Spin",
+   "type": "float",
+   "default": 0,
+   "min": -3600,
+   "max": 3600,
+   "step": 1,
+   "section": "Start"
+  },
+  {
+   "id": "airDrag",
+   "label": "Air Drag",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "spinDrag",
+   "label": "Spin Drag",
+   "type": "float",
+   "default": 0,
+   "min": 0,
+   "max": 10,
+   "step": 0.01
+  },
+  {
+   "id": "lockRotation",
+   "label": "Lock Rotation",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "static",
+   "label": "Static",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "screenEdges",
+   "label": "Screen Edges",
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "floor",
+   "label": "Floor",
+   "type": "switch",
+   "default": false
+  },
+  {
+   "id": "floorY",
+   "label": "Floor Height",
+   "type": "float",
+   "default": 0.9,
+   "min": 0,
+   "max": 1.5,
+   "step": 0.01,
+   "percent": true,
+   "when": {
+    "floor": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "collideObjects",
+   "label": "Collide With Objects",
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "hitbox",
+   "label": "Hitbox",
+   "type": "choice",
+   "default": 0,
+   "options": [
+    "Auto",
+    "Box",
+    "Circle",
+    "Triangle",
+    "Custom Polygon"
+   ],
+   "section": "Hitbox"
+  },
+  {
+   "id": "hitOffsetX",
+   "label": "Offset X",
+   "type": "float",
+   "default": 0,
+   "min": -20000,
+   "max": 20000,
+   "step": 1,
+   "section": "Hitbox"
+  },
+  {
+   "id": "hitOffsetY",
+   "label": "Offset Y",
+   "type": "float",
+   "default": 0,
+   "min": -20000,
+   "max": 20000,
+   "step": 1,
+   "section": "Hitbox"
+  },
+  {
+   "id": "hitWidth",
+   "label": "Width",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 10,
+   "step": 0.01,
+   "percent": true,
+   "section": "Hitbox"
+  },
+  {
+   "id": "hitHeight",
+   "label": "Height",
+   "type": "float",
+   "default": 1,
+   "min": 0.01,
+   "max": 10,
+   "step": 0.01,
+   "percent": true,
+   "section": "Hitbox"
+  },
+  {
+   "id": "hitRotation",
+   "label": "Rotation",
+   "type": "angle",
+   "default": 0,
+   "min": -180,
+   "max": 180,
+   "step": 1,
+   "section": "Hitbox"
+  },
+  {
+   "id": "baked",
+   "label": "Baked to Keyframes",
+   "type": "switch",
+   "default": false
+  }
+ ],
+ "presets": [
+  {
+   "name": "Rubber Ball",
+   "params": {
+    "bounce": 0.85,
+    "friction": 0.8,
+    "density": 0.6,
+    "hitbox": 2,
+    "airDrag": 0.05,
+    "spinDrag": 0.1
+   }
+  },
+  {
+   "name": "Rock",
+   "params": {
+    "bounce": 0.1,
+    "friction": 0.9,
+    "density": 3,
+    "hitbox": 0,
+    "airDrag": 0,
+    "spinDrag": 0.2
+   }
+  },
+  {
+   "name": "Balloon",
+   "params": {
+    "gravity": 1.2,
+    "gravityAngle": -90,
+    "bounce": 0.6,
+    "friction": 0.2,
+    "density": 0.1,
+    "airDrag": 1.5,
+    "spinDrag": 1.5
+   }
+  }
+ ]
+}

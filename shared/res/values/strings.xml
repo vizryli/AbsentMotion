@@ -3811,6 +3811,9 @@
     <string name="sprite_import_failed">Could not load image</string>
     <string name="export_customize">Customize export menu</string>
     <string name="export_transparent_background">Transparent background</string>
+    <string name="object_physics_bake">Bake to Keyframes</string>
+    <string name="object_physics_baked">Physics baked to keyframes</string>
+    <string name="object_physics_bake_none">Nothing to bake. Physics never starts on this layer.</string>
     <string name="sprite_open_controller">Open Controller</string>
     <string name="sprite_record">Record</string>
     <string name="sprite_run">Run</string>
