@@ -23,7 +23,7 @@ const char* const kMotionIds[] = {"absent.autoshake", "absent.randomdisplace", "
                                   "absent.swing", "absent.spin", "absent.pulsesize", "absent.pulseopacity",
                                   "absent.echo", "absent.timeslice", "absent.videofeedback", "absent.timequant", "absent.shutterblur", "absent.motionblur", "absent.movealongpath",
                                   "absent.scaleassist", "absent.parenthelper", "absent.facetrack", "absent.objecttrack", "absent.stabilizer",
-                                  "absent.spritecontroller", "absent.collider2d", "absent.audioreact"};
+                                  "absent.spritecontroller", "absent.collider2d", "absent.objectphysics", "absent.audioreact"};
 
 thread_local const AudioRead* gAudioRead = nullptr;
 

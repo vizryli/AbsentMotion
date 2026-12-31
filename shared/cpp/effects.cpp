@@ -415,7 +415,7 @@ const std::unordered_map<std::string_view, std::vector<std::string_view>>& ZoomS
         {"absent.lensflare", {}}, {"absent.levels", {}}, {"absent.lightglow", {"blur"}}, {"absent.lightshadow", {}}, {"absent.linearrepeat", {}},
         {"absent.linearstreaks", {"reach"}}, {"absent.longshadow", {"reach"}}, {"absent.lumakey", {}}, {"absent.lumastamp", {}},
         {"absent.magnifybackground", {}}, {"absent.maskblur", {"strength"}}, {"absent.mattechoker", {"blur"}}, {"absent.mirror", {}},
-        {"absent.mosaic", {"offset", "cellSize"}}, {"absent.movealongpath", {}}, {"absent.objecttrack", {}}, {"absent.offset", {"offset"}}, {"absent.oscillate", {}},
+        {"absent.mosaic", {"offset", "cellSize"}}, {"absent.movealongpath", {}}, {"absent.objectphysics", {}}, {"absent.objecttrack", {}}, {"absent.offset", {"offset"}}, {"absent.oscillate", {}},
         {"absent.outline", {"radius", "rawRadius"}}, {"absent.pagecurl", {}}, {"absent.parenthelper", {}}, {"absent.particles", {}},
         {"absent.pixelate", {"blockSize", "offset"}}, {"absent.polar", {}}, {"absent.popcorn", {}}, {"absent.posterize", {}}, {"absent.pulseopacity", {}},
         {"absent.pulsesize", {}}, {"absent.radialblur", {}}, {"absent.radialrays", {}}, {"absent.radialrepeat", {}}, {"absent.radialshadow", {}},
