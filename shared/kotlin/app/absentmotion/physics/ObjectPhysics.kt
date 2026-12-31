@@ -332,6 +332,7 @@ internal class ObjectPhysicsSimulation(
         val vb = b.linearVelocity
         val approach = (va.x - vb.x) * n.x + (va.y - vb.y) * n.y
         if (approach <= 0.0) return
+        if (approach * dt < 0.5 * min(extentOf(a), extentOf(b))) return
         val ia = a.mass.inverseMass
         val ib = b.mass.inverseMass
         if (ia + ib <= 0.0) return
@@ -340,6 +341,17 @@ internal class ObjectPhysicsSimulation(
         val j = (1.0 + e) * approach / (ia + ib)
         a.setLinearVelocity(va.x - j * ia * n.x, va.y - j * ia * n.y)
         if (ib > 0.0) b.setLinearVelocity(vb.x + j * ib * n.x, vb.y + j * ib * n.y)
+    }
+
+    private val extents = HashMap<Body, Double>()
+
+    private fun extentOf(body: Body): Double = extents.getOrPut(body) {
+        var smallest = Double.MAX_VALUE
+        for (fixture in body.fixtures) {
+            val box = fixture.shape.createAABB()
+            smallest = min(smallest, min(box.width, box.height))
+        }
+        if (smallest == Double.MAX_VALUE) 0.0 else smallest
     }
 
     private fun capture(): FloatArray {

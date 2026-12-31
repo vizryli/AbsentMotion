@@ -208,4 +208,35 @@ class ObjectPhysicsTest {
         val own = s.objectOwnPose(s.layer(1)!!, place, 2000)!!
         assertArrayEquals(floatArrayOf(place.x - 100f, place.y - 100f), floatArrayOf(own[0], own[1]), 0.05f)
     }
+
+    @Test fun objectsTipAndRollOnSlopes() {
+        val slope = Layer(XmlNode("nullobj", mapOf("id" to "9", "startTime" to "0", "endTime" to "6000"), listOf(collider(0, 800f, 30f))))
+            .withTransform("location", 500f, 600f, 0f).withTransform("rotation", 25f)
+        val s = scene(box(1, 500f, 200f, 40f, ".rect", physics("bounce" to "0.2")), slope)
+        val w = world(s)
+        val turned = (100..4000 step 50).maxOf { ms -> abs(w.worldPlace(1, ms)!!.rot) }
+        assertTrue("turned only $turned degrees", turned > 20f)
+    }
+
+    @Test fun tiltedObjectsSettleOnAFlatSide() {
+        val s = scene(box(1, 500f, 200f, 40f, ".rect", physics("bounce" to "0", *noEdges)).withTransform("rotation", 30f))
+        val rot = world(s).worldPlace(1, 5000)!!.rot
+        val off = abs(rot - 90f * Math.round(rot / 90f))
+        assertTrue("still at $rot degrees", off < 3f)
+    }
+
+    @Test fun textPhysicsLettersLandOnObjects() {
+        fun drop(withObject: Boolean): Float {
+            val effect = XmlNode("effect", mapOf("id" to TEXT_PHYSICS_EFFECT), listOf(prop("startTime", "0"), prop("bounce", "0"), prop("spin", "0"), prop("solidUntilImpact", "false", "bool")))
+            val text = Layer(XmlNode("text", mapOf("id" to "7", "startTime" to "0", "endTime" to "6000"), listOf(effect))).withTransform("location", 500f, 100f, 0f)
+            val layers = if (withObject) listOf(box(1, 500f, 500f, 100f, ".rect", physics("static" to "true")), text) else listOf(text)
+            var out: FloatArray? = null
+            PhysicsTextCache().apply(scene(*layers.toTypedArray()), 3000, { _, _ -> null }, { _, _ -> floatArrayOf(0f, -10f, -10f, 10f, 10f) }, { _, v -> out = v; true })
+            return out!![1]
+        }
+        val open = drop(false)
+        val blocked = drop(true)
+        assertTrue("fell only $open", open > 700f)
+        assertEquals(290f, blocked, 15f)
+    }
 }

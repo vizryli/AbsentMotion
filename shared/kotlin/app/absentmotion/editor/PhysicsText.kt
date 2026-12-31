@@ -112,7 +112,8 @@ internal class PhysicsTextCache(private val maxEntries: Int = 8) {
             val extraColliderLayers = scene.layers.filter {
                 it.id != layer.id && !it.hidden && it.enabledColliders().isNotEmpty()
             }
-            val extraColliderNodes = extraColliderLayers.map { target -> scene.chain(target).map { it.node } }
+            val objectLayers = if (depth == 0) scene.objectPhysicsLayers().filter { it.id != layer.id } else emptyList()
+            val extraColliderNodes = (extraColliderLayers + objectLayers).map { target -> scene.chain(target).map { it.node } }
             val parentChain = scene.chain(layer).drop(1).map { it.node }
             val key = CacheKey(
                 scene.width,
@@ -136,7 +137,8 @@ internal class PhysicsTextCache(private val maxEntries: Int = 8) {
                 }
                 val collider = buildCollider(scene, colliderMode, colliderLayer, params, layerOutline)
                 val primaryBodyId = (collider as? TextPhysicsCollider.BodyShape)?.body?.id
-                val extras = buildExtraColliders(scene, layer, extraColliderLayers, primaryBodyId, params)
+                val extras = buildExtraColliders(scene, layer, extraColliderLayers, primaryBodyId, params) +
+                    buildObjectColliders(scene, objectLayers, layerOutline)
                 val built = TextPhysicsSimulation(boxes, startTransform, params, collider, extras)
                 synchronized(this) {
                     sim = cache[key] ?: built.also { cache[key] = it }
@@ -251,6 +253,45 @@ internal class PhysicsTextCache(private val maxEntries: Int = 8) {
                     endMs = colLayer.endTime.toDouble(),
                 ),
             )
+        }
+        return out
+    }
+
+    private fun buildObjectColliders(
+        scene: Scene,
+        objectLayers: List<Layer>,
+        layerOutline: (Long, Double) -> String?,
+    ): List<TextPhysicsExtraCollider> {
+        if (objectLayers.isEmpty()) return emptyList()
+        val world = runCatching { ObjectPhysicsStore.world(scene, layerOutline) }.getOrNull() ?: return emptyList()
+        val out = ArrayList<TextPhysicsExtraCollider>(objectLayers.size)
+        for (target in objectLayers) {
+            val entry = world.entries[target.id] ?: continue
+            val sx = entry.sx.toDouble()
+            val sy = entry.sy.toDouble()
+            val parts = entry.hitbox.parts.map { part -> part.map { PVertex(it.x * sx, it.y * sy) } }.filter { it.size >= 3 }
+            if (parts.isEmpty()) continue
+            val vertices = parts.flatten()
+            val width = vertices.maxOf { it.x } - vertices.minOf { it.x }
+            val height = vertices.maxOf { it.y } - vertices.minOf { it.y }
+            if (!width.isFinite() || !height.isFinite() || width <= 0.0 || height <= 0.0) continue
+            val keyframed = { ms: Double -> colliderOrigin(scene.place(target, ms.roundToInt())) }
+            val poseAt = { ms: Double -> world.simulation.sample(target.id, ms) ?: keyframed(ms) }
+            val first = keyframed(target.startTime.toDouble())
+            val body = PhysicsBody(
+                target.id,
+                PhysicsShape.Mesh,
+                width,
+                height,
+                first.x,
+                first.y,
+                first.angle,
+                0,
+                0,
+                fixed = true,
+                mesh = PhysicsMesh(parts),
+            )
+            out.add(TextPhysicsExtraCollider(body, poseAt, target.startTime.toDouble(), target.endTime.toDouble()))
         }
         return out
     }

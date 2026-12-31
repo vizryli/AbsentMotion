@@ -46,3 +46,15 @@ The preview draws the convex parts and the outline while the layer is selected a
 
 `bakeObjectPhysics` samples the world on every shown frame after Start Time, writes linear location and rotation
 keyframes (keeping keyframes before Start Time) and turns on Baked, in one edit, so a single undo removes it.
+
+## Text Physics
+
+Every Object Physics layer on the main timeline is added to each Text Physics simulation as a moving collider that follows the
+simulated pose, so letters land on and are pushed by objects. The coupling is one way: letters do not push objects, because the
+object world is computed first and must not depend on the letters.
+
+## Fast impacts
+
+dyn4j's continuous collision moves a fast body to the time of impact but keeps its velocity, which can let it slip through a thin
+collider on the next step. The correction removes the approaching velocity only when the body would travel more than half of the
+smaller body's size in one step; slower contacts go through the normal solver so off-centre hits still make the object tip and spin.
