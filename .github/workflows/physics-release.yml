@@ -7,6 +7,10 @@ on:
         description: Only build and cache Skia
         type: boolean
         default: false
+      tests_only:
+        description: Only run the effect lint and unit tests
+        type: boolean
+        default: false
       flavour:
         description: foss (Android 13+) or compat (Android 8 to 12)
         default: foss
@@ -59,19 +63,20 @@ jobs:
           echo 'org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64' >> gradle.properties
       - name: Restore Skia
         id: skia
+        if: ${{ !inputs.tests_only }}
         uses: actions/cache/restore@v4
         with:
           path: third_party/skia
           key: skia-${{ env.SKIA_OUT }}-${{ hashFiles('tools/build_skia.sh', 'tools/skia-args.gn', 'tools/skia-patches/**', 'tools/skia_sync.py', 'tools/build_gn.sh') }}
       - name: Build Skia
-        if: steps.skia.outputs.cache-hit != 'true'
+        if: ${{ !inputs.tests_only && steps.skia.outputs.cache-hit != 'true' }}
         run: |
           tools/build_skia.sh $SKIA_VARIANT
           rm -rf third_party/skia/out/$SKIA_OUT/obj third_party/skia/out/$SKIA_OUT/gen
           find third_party/skia -name .git -prune -o -name '*.o' -print -delete | wc -l
           du -sh third_party/skia
       - name: Save Skia
-        if: steps.skia.outputs.cache-hit != 'true'
+        if: ${{ !inputs.tests_only && steps.skia.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v4
         with:
           path: third_party/skia
@@ -105,7 +110,7 @@ jobs:
                           print("\n".join((node.text or "").splitlines()[:40]))
           PY
       - name: Signing file
-        if: ${{ !inputs.skia_only }}
+        if: ${{ !inputs.skia_only && !inputs.tests_only }}
         env:
           KEYSTORE_B64: ${{ secrets.AM_KEYSTORE_B64 }}
           KEYSTORE_PASSWORD: ${{ secrets.AM_KEYSTORE_PASSWORD }}
@@ -120,7 +125,7 @@ jobs:
             echo "keyPassword=$KEYSTORE_PASSWORD"
           } > signing.properties
       - name: Build the signed APK
-        if: ${{ !inputs.skia_only }}
+        if: ${{ !inputs.skia_only && !inputs.tests_only }}
         run: |
           if [ "${{ inputs.flavour }}" = compat ]; then task=:app:assembleCompatRelease; dir=compat; else task=:app:assembleFossRelease; dir=foss; fi
           ./gradlew -PamTest=true $task --no-daemon
@@ -128,19 +133,19 @@ jobs:
           cp android/build/outputs/apk/$dir/release/*.apk "$RUNNER_TEMP/AbsentMotion-physics.apk"
           rm -f signing.properties
       - name: Verify the signature
-        if: ${{ !inputs.skia_only }}
+        if: ${{ !inputs.skia_only && !inputs.tests_only }}
         run: |
           "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --verbose --print-certs "$RUNNER_TEMP/AbsentMotion-physics.apk"
           cp "$RUNNER_TEMP/AbsentMotion-physics.apk" "$RUNNER_TEMP/AbsentMotion-physics.zip"
           sha256sum "$RUNNER_TEMP/AbsentMotion-physics.zip"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: ${{ !inputs.skia_only }}
+        if: ${{ !inputs.skia_only && !inputs.tests_only }}
         with:
           name: physics-apk
           path: ${{ runner.temp }}/AbsentMotion-physics.zip
           compression-level: 0
       - name: Publish the release
-        if: ${{ !inputs.skia_only && inputs.release_tag != '' }}
+        if: ${{ !inputs.skia_only && !inputs.tests_only && inputs.release_tag != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
